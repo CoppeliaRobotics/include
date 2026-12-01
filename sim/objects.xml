@@ -2372,6 +2372,66 @@ note: the generated see-also section contains the <see-also> items, but also the
         </property>
     </object-class>
     <object-class name="object" superclass="">
+        <method name="getPropertyDocumentation" lang="python,lua" var="METHOD_getPropertyDocumentation">
+            <short-description>Returns the documentation page for a property</short-description>
+            <description>
+            </description>
+            <params>
+                <param name="propertyName" type="string">
+                    <description>
+                        Property name
+                    </description>
+                </param>
+                <param name="options" type="map" default="{}">
+                    <description>
+                        Optional map
+                    </description>
+                </param>
+            </params>
+            <returns>
+                <param name="fileContent" type="string">
+                    <description>
+                        The documentation page content
+                    </description>
+                </param>
+            </returns>
+            <support start="2" start-deprecated="0" end="0" />
+            <categories>
+                <category name="other" />
+            </categories>
+            <see-also>
+            </see-also>
+        </method>
+        <method name="getMethodDocumentation" lang="python,lua" var="METHOD_getMethodDocumentation">
+            <short-description>Returns the documentation page for a method</short-description>
+            <description>
+            </description>
+            <params>
+                <param name="methodName" type="string">
+                    <description>
+                        Method name
+                    </description>
+                </param>
+                <param name="options" type="map" default="{}">
+                    <description>
+                        Optional map
+                    </description>
+                </param>
+            </params>
+            <returns>
+                <param name="fileContent" type="string">
+                    <description>
+                        The documentation page content
+                    </description>
+                </param>
+            </returns>
+            <support start="2" start-deprecated="0" end="0" />
+            <categories>
+                <category name="other" />
+            </categories>
+            <see-also>
+            </see-also>
+        </method>
         <method name="isValid" lang="python,lua" var="METHOD_isValid">
             <short-description>Checks if the object is valid</short-description>
             <description>
