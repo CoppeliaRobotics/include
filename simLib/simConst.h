@@ -9,6 +9,16 @@
 #define SIM_VERSION_PATCH 0
 #define SIM_VERSION_REVNB 0
 
+#define SIM_REQUIREMENTS "- Python V3.12 or above (best V3.14) with following installed packages:\n \
+  - pyzmq\n \
+  - cbor2 V6.0.0 or above\n \
+  - numpy\n \
+  - opencv-contrib-python (optional, some scenes however rely on it)\n \
+  - toppra (optional, some scenes however rely on it)\n \
+  - rclpy (optional, some scenes however rely on it)\n \
+(by default, CoppeliaSim uses the python available via <py> or <python3>,\n \
+this can be adjusted in usrset.txt, located in sim.app.paths.settings)"
+
 #ifndef SIM_EVENT_PROTOCOL_VERSION
 #define SIM_EVENT_PROTOCOL_VERSION 4 // 2 until V4.7, 3 until V4.10, 4 since V4.10+
 #endif // SIM_EVENT_PROTOCOL_VERSION
