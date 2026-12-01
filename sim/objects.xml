@@ -4985,9 +4985,7 @@ note: the generated see-also section contains the <see-also> items, but also the
                                 <ul>
                                     <li>type (string): "script"</li>
                                     <li>script.type (string): the script type. As of now only "addon" is supported</li>
-                                    <li>language (string): the script language. A string in the form of "language;fileExtension;shortCommentStr;longCommentStartStr;longCommentEndStr",
-                                        where fileExtension, shortCommentStr, longCommentStartStr and longCommentEndStr can be omitted.
-                                        e.g. "Lua", "lua;lua;--;--[=[;--]=]", "python", "python;py;#;''';'''", "", etc.</li>
+                                    <li>language (string): the script language, e.g. "lua", "python", etc.</li>
                                     <li>code (string): the script content</li>
                                 </ul>
                             </li>
@@ -5227,9 +5225,7 @@ note: the generated see-also section contains the <see-also> items, but also the
                                 <ul>
                                     <li>type (string): "scriptObject"</li>
                                     <li>scriptObject.type (string): the script object type. Allowed values are "simulation" and "customization"</li>
-                                    <li>language (string): the script language. A string in the form of "language;fileExtension;shortCommentStr;longCommentStartStr;longCommentEndStr",
-                                        where fileExtension, shortCommentStr, longCommentStartStr and longCommentEndStr can be omitted.
-                                        e.g. "Lua", "lua;lua;--;--[=[;--]=]", "python", "python;py;#;''';'''", "", etc.</li>
+                                    <li>language (string): the script language, e.g. "lua", "python", etc.</li>
                                     <li>code (string): the content of the script</li>
                                     <li>scriptDisabled (bool): the script is initially disabled</li>
                                 </ul>
@@ -9256,9 +9252,7 @@ note: the generated see-also section contains the <see-also> items, but also the
                                 <ul>
                                     <li>type (string): "script"</li>
                                     <li>script.type (string): the script type. As of now only "addon" is supported</li>
-                                    <li>language (string): the script language. A string in the form of "language;fileExtension;shortCommentStr;longCommentStartStr;longCommentEndStr",
-                                        where fileExtension, shortCommentStr, longCommentStartStr and longCommentEndStr can be omitted.
-                                        e.g. "Lua", "lua;lua;--;--[=[;--]=]", "python", "python;py;#;''';'''", "", etc.</li>
+                                    <li>language (string): the script language, e.g. "lua", "python", etc.</li>
                                     <li>code (string): the script content</li>
                                 </ul>
                             </li>
@@ -9498,9 +9492,7 @@ note: the generated see-also section contains the <see-also> items, but also the
                                 <ul>
                                     <li>type (string): "scriptObject"</li>
                                     <li>scriptObject.type (string): the script object type. Allowed values are "simulation" and "customization"</li>
-                                    <li>language (string): the script language. A string in the form of "language;fileExtension;shortCommentStr;longCommentStartStr;longCommentEndStr",
-                                        where fileExtension, shortCommentStr, longCommentStartStr and longCommentEndStr can be omitted.
-                                        e.g. "Lua", "lua;lua;--;--[=[;--]=]", "python", "python;py;#;''';'''", "", etc.</li>
+                                    <li>language (string): the script language, e.g. "lua", "python", etc.</li>
                                     <li>code (string): the content of the script</li>
                                     <li>scriptDisabled (bool): the script is initially disabled</li>
                                 </ul>
