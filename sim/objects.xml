@@ -6384,29 +6384,14 @@ note: the generated see-also section contains the <see-also> items, but also the
             <support start="1" start-deprecated="2" end="2" />
             <replaced-by name="machineIdX" />
         </property>
-        <property name="machineId" type="string" var="machineId" >
+        <property name="machineUUId" type="string" var="machineUUID" >
             <flags readable="true" modelhashexclude="true" constant="true" />
-            <label>Machine ID</label>
-            <support start="2" start-deprecated="0" end="0" />
-        </property>
-        <property name="machineId0" type="string" var="machineID0" >
-            <flags readable="true" modelhashexclude="true" constant="true" />
-            <support start="2" start-deprecated="0" end="0" />
-        </property>
-        <property name="machineId1" type="string" var="machineID1" >
-            <flags readable="true" modelhashexclude="true" constant="true" />
-            <support start="2" start-deprecated="0" end="0" />
-        </property>
-        <property name="machineId2" type="string" var="machineID2" >
-            <flags readable="true" modelhashexclude="true" constant="true" />
-            <support start="2" start-deprecated="0" end="0" />
-        </property>
-        <property name="machineId3" type="string" var="machineID3" >
-            <flags readable="true" modelhashexclude="true" constant="true" />
+            <label>Machine UUID</label>
             <support start="2" start-deprecated="0" end="0" />
         </property>
         <property name="machineIdX" type="string" var="machineIDX" >
             <flags readable="true" modelhashexclude="true" constant="true" />
+            <label>Machine IDX</label>
             <support start="2" start-deprecated="0" end="0" />
         </property>
         <property name="machineSerial" type="string" var="machineSerial" >
