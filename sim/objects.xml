@@ -469,7 +469,7 @@ note: the generated see-also section contains the <see-also> items, but also the
                                     <li>method (int, defaults to simIK.method_damped_least_squares): optional. Specifies the resolution method</li>
                                     <li>damping (float, defaults to 0.02): optional. Specifies the resolution damping</li>
                                     <li>iterations (int, defaults to 20): optional. Specifies the max. number of iterations</li>
-                                    <li>constraints (int, defaults to simIK.constraint_pose): optional. Specifies the constraints</li>
+                                    <li>constraints (int, defaults to simIK.constraint.pose): optional. Specifies the constraints</li>
                                     <li>precision (int[2], defaults to [0.001, 0.5 * math.pi / 180.0]): optional. Specifies the desired precision (linear and angular)</li>
                                     <li>allowError (bool, defaults to false): optional. Specifies whether a resolution with precision values beyond what is allowed will be applied anyway</li>
                                     <li>breakFlags (int, defaults to 0): optional. Specifies the reason flags required for simIK.handleGroup to fail</li>
@@ -1604,12 +1604,12 @@ note: the generated see-also section contains the <see-also> items, but also the
                     <description>
                         Various flags:
                         <ul>
-                            <li>IK.calc_notperformed: no calculation was performed</li>
-                            <li>IK.calc_cannotinvert: cannot invert Jacobian matrix</li>
-                            <li>IK.calc_invalidcallbackdata: invalid callback data</li>
-                            <li>IK.calc_outoftolerance: the positional and orientational tolerance was overshot</li>
-                            <li>IK.calc_largesteps: some joints moved larger steps than desired</li>
-                            <li>IK.calc_boundshit: some joints had their bounds hit</li>
+                            <li>simIK.calc.notperformed: no calculation was performed</li>
+                            <li>simIK.calc.cannotinvert: cannot invert Jacobian matrix</li>
+                            <li>simIK.calc.invalidcallbackdata: invalid callback data</li>
+                            <li>simIK.calc.outoftolerance: the positional and orientational tolerance was overshot</li>
+                            <li>simIK.calc.largesteps: some joints moved larger steps than desired</li>
+                            <li>simIK.calc.boundshit: some joints had their bounds hit</li>
                         </ul>
                     </description>
                 </param>
@@ -1744,14 +1744,14 @@ note: the generated see-also section contains the <see-also> items, but also the
                     <description>
                         The constraints the tip should try to satisfy relative to the target. The following flags are possible and can be combined:
                         <ul>
-                            <li>IK.constraint_x: constraint along the base object's x-direction</li>
-                            <li>IK.constraint_y: constraint along the base object's y-direction</li>
-                            <li>IK.constraint_z: constraint along the base object's z-direction</li>
-                            <li>IK.constraint_position: full positional constraint</li>
-                            <li>IK.constraint_alphabeta: alpha-beta constraint</li>
-                            <li>IK.constraint_gamma: gamma-angle constraint</li>
-                            <li>IK.constraint_orientation: full orientational constraint</li>
-                            <li>IK.constraint_pose: full positional and orientational constraint</li>
+                            <li>simIK.constraint.x: constraint along the base object's x-direction</li>
+                            <li>simIK.constraint.y: constraint along the base object's y-direction</li>
+                            <li>simIK.constraint.z: constraint along the base object's z-direction</li>
+                            <li>simIK.constraint.position: full positional constraint</li>
+                            <li>simIK.constraint.alphabeta: alpha-beta constraint</li>
+                            <li>simIK.constraint.gamma: gamma-angle constraint</li>
+                            <li>simIK.constraint.orientation: full orientational constraint</li>
+                            <li>simIK.constraint.pose: full positional and orientational constraint</li>
                         </ul>
                     </description>
                 </param>
@@ -1836,12 +1836,12 @@ note: the generated see-also section contains the <see-also> items, but also the
                     <description>
                         Various flags:
                         <ul>
-                            <li>IK.calc_notperformed: no calculation was performed</li>
-                            <li>IK.calc_cannotinvert: cannot invert Jacobian matrix</li>
-                            <li>IK.calc_invalidcallbackdata: invalid callback data</li>
-                            <li>IK.calc_outoftolerance: the positional and orientational tolerance was overshot</li>
-                            <li>IK.calc_largesteps: some joints moved larger steps than desired</li>
-                            <li>IK.calc_boundshit: some joints had their bounds hit</li>
+                            <li>simIK.calc.notperformed: no calculation was performed</li>
+                            <li>simIK.calc.cannotinvert: cannot invert Jacobian matrix</li>
+                            <li>simIK.calc.invalidcallbackdata: invalid callback data</li>
+                            <li>simIK.calc.outoftolerance: the positional and orientational tolerance was overshot</li>
+                            <li>simIK.calc.largesteps: some joints moved larger steps than desired</li>
+                            <li>simIK.calc.boundshit: some joints had their bounds hit</li>
                         </ul>
                     </description>
                 </param>
