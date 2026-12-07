@@ -12173,7 +12173,7 @@ note: the generated see-also section contains the <see-also> items, but also the
                                     <li> "shortPath": short path that fully identifies the object (e.g. "/parent/name[0]") </li>
                                     <li> "fullPath": full path (e.g. "/parentA/parentB/name[0]") </li>
                                     <li> "nameHandle": naked name with handle (e.g. "name__42__") </li>
-                                    <li> "printpath": print version of the short path, not guaranteed to be unique (e.g. "/parent/ ... /name") </li>
+                                    <li> "printPath": print version of the short path, not guaranteed to be unique (e.g. "/parent/ ... /name") </li>
                                     <li> "nameIndex": naked name with index information (e.g. "name{3}") </li>
                                     <li> "pathIndex": path with index information (e.g. "/parentModelA{4}/.../parentModelN{2}/name{3}") </li>
                                 </ul>
