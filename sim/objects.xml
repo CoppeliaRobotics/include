@@ -7257,7 +7257,8 @@ note: the generated see-also section contains the <see-also> items, but also the
                 <a href="../callbackFunctions.htm"> user callback </a>
                 inside of a script. The
                 target must be initialized for this call to succeed, e.g. when calling
-                from <a href="../simulationScripts.htm"> simulation scripts</a>, then simulation must be running
+                from <a href="../simulationScripts.htm"> simulation scripts</a>, then simulation must be running.
+                The function may take any number of optional arguments, and may return any number of values.
             </description>
             <params>
                 <param name="functionName" type="string">
@@ -7265,16 +7266,16 @@ note: the generated see-also section contains the <see-also> items, but also the
                         The function to call.
                     </description>
                 </param>
-                <param name="inArg" type="any" default="nil">
+                <param name="inArg" type="any" default="nil" variadic="true">
                     <description>
-                        Argument to be handed over to the called function.
+                        An argument to be handed over to the called function. This parameter is optional and may be repeated any number of times.
                     </description>
                 </param>
             </params>
             <returns>
-                <param name="outArg" type="any">
+                <param name="outArg" type="any" variadic="true">
                     <description>
-                        Return from the called function.
+                        A return value from the called function. This parameter is optional and may be repeated any number of times.
                     </description>
                 </param>
             </returns>
@@ -7299,7 +7300,8 @@ note: the generated see-also section contains the <see-also> items, but also the
             <description>
                 Calls a method in a script. The
                 target must be initialized for this call to succeed, e.g. when calling
-                from <a href="../simulationScripts.htm"> simulation scripts</a>, then simulation must be running
+                from <a href="../simulationScripts.htm"> simulation scripts</a>, then simulation must be running.
+                The function may take any number of optional arguments, and may return any number of values.
             </description>
             <params>
                 <param name="target" type="handle">
@@ -7312,16 +7314,16 @@ note: the generated see-also section contains the <see-also> items, but also the
                         The method to call.
                     </description>
                 </param>
-                <param name="inArg" type="any" default="nil">
+                <param name="inArg" type="any" default="nil" variadic="true">
                     <description>
-                        Argument to be handed over to the called method.
+                        Argument to be handed over to the called method. This parameter is optional and may be repeated any number of times.
                     </description>
                 </param>
             </params>
             <returns>
-                <param name="outArg" type="any">
+                <param name="outArg" type="any" variadic="true">
                     <description>
-                        Return from the called method.
+                        Return from the called method. This parameter is optional and may be repeated any number of times.
                     </description>
                 </param>
             </returns>
@@ -15572,10 +15574,10 @@ note: the generated see-also section contains the <see-also> items, but also the
                 <category name="dynamics" />
             </categories>
         </property>
-        <property name="dynamics.kinematic" type="bool" var="kinematic" >
+        <property name="dynamics.mujoco.movingStaticHasFriction" type="bool" var="mujocoMovingStaticHasFriction" >
             <flags readable="true" writable="true" />
-            <label>Kinematic</label>
-            <description>Special flag mainly used for MuJoCo static shapes that move and need to transmit friction</description>
+            <label>Transmit friction static</label>
+            <description>Special flag used with static shapes that move and need to transmit friction</description>
             <support start="2" start-deprecated="0" end="0" />
             <supersedes>
                 <item name="sim.shapeintparam_kinematic" />
@@ -15597,7 +15599,7 @@ note: the generated see-also section contains the <see-also> items, but also the
         <property name="kinematic" type="bool" var="DEPRECATED_kinematic" >
             <flags readable="true" writable="true" modelhashexclude="true" deprecated="true"/>
             <support start="1" start-deprecated="2" end="2" />
-            <replaced-by name="dynamics.kinematic" />
+            <replaced-by name="dynamics.mujoco.movingStaticHasFriction" />
         </property>
         <property name="mass" type="float" var="DEPRECATED_mass" >
             <flags readable="true" writable="true" modelhashexclude="true" deprecated="true"/>

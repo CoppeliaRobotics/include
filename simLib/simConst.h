@@ -13,6 +13,7 @@
   - pyzmq\n \
   - cbor2 V6.0.0 or above\n \
   - numpy\n \
+  - psutil (optional, the python launcher and wrapper 2 however rely on it)\n \
   - opencv-contrib-python (optional, some scenes however rely on it)\n \
   - toppra (optional, some scenes however rely on it)\n \
   - rclpy (optional, some scenes however rely on it)\n \
