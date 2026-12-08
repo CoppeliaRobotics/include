@@ -1604,12 +1604,12 @@ note: the generated see-also section contains the <see-also> items, but also the
                     <description>
                         Various flags:
                         <ul>
-                            <li>simIK.calc.notperformed: no calculation was performed</li>
-                            <li>simIK.calc.cannotinvert: cannot invert Jacobian matrix</li>
-                            <li>simIK.calc.invalidcallbackdata: invalid callback data</li>
-                            <li>simIK.calc.outoftolerance: the positional and orientational tolerance was overshot</li>
-                            <li>simIK.calc.largesteps: some joints moved larger steps than desired</li>
-                            <li>simIK.calc.boundshit: some joints had their bounds hit</li>
+                            <li>simIK.calc.notPerformed: no calculation was performed</li>
+                            <li>simIK.calc.cannotInvert: cannot invert Jacobian matrix</li>
+                            <li>simIK.calc.invalidCallbackData: invalid callback data</li>
+                            <li>simIK.calc.outOfTolerance: the positional and orientational tolerance was overshot</li>
+                            <li>simIK.calc.largeSteps: some joints moved larger steps than desired</li>
+                            <li>simIK.calc.boundsHit: some joints had their bounds hit</li>
                         </ul>
                     </description>
                 </param>
@@ -1748,7 +1748,7 @@ note: the generated see-also section contains the <see-also> items, but also the
                             <li>simIK.constraint.y: constraint along the base object's y-direction</li>
                             <li>simIK.constraint.z: constraint along the base object's z-direction</li>
                             <li>simIK.constraint.position: full positional constraint</li>
-                            <li>simIK.constraint.alphabeta: alpha-beta constraint</li>
+                            <li>simIK.constraint.alphaBeta: alpha-beta constraint</li>
                             <li>simIK.constraint.gamma: gamma-angle constraint</li>
                             <li>simIK.constraint.orientation: full orientational constraint</li>
                             <li>simIK.constraint.pose: full positional and orientational constraint</li>
@@ -1836,12 +1836,12 @@ note: the generated see-also section contains the <see-also> items, but also the
                     <description>
                         Various flags:
                         <ul>
-                            <li>simIK.calc.notperformed: no calculation was performed</li>
-                            <li>simIK.calc.cannotinvert: cannot invert Jacobian matrix</li>
-                            <li>simIK.calc.invalidcallbackdata: invalid callback data</li>
-                            <li>simIK.calc.outoftolerance: the positional and orientational tolerance was overshot</li>
-                            <li>simIK.calc.largesteps: some joints moved larger steps than desired</li>
-                            <li>simIK.calc.boundshit: some joints had their bounds hit</li>
+                            <li>simIK.calc.notPerformed: no calculation was performed</li>
+                            <li>simIK.calc.cannotInvert: cannot invert Jacobian matrix</li>
+                            <li>simIK.calc.invalidCallbackData: invalid callback data</li>
+                            <li>simIK.calc.outOfTolerance: the positional and orientational tolerance was overshot</li>
+                            <li>simIK.calc.largeSteps: some joints moved larger steps than desired</li>
+                            <li>simIK.calc.boundsHit: some joints had their bounds hit</li>
                         </ul>
                     </description>
                 </param>
@@ -6345,7 +6345,7 @@ note: the generated see-also section contains the <see-also> items, but also the
             <support start="2" start-deprecated="0" end="0" />
         </property>
         <property name="importExportPath" type="string" var="DEPRECATED_importExportDir" >
-            <flags readable="true" writable="true" modelhashexclude="true" deprecated="true" silent="true" />
+            <flags readable="true" modelhashexclude="true" deprecated="true" constant="true" />
             <support start="1" start-deprecated="2" end="2" />
             <replaced-by name="paths.importExport" />
         </property>
@@ -6403,7 +6403,7 @@ note: the generated see-also section contains the <see-also> items, but also the
             <support start="2" start-deprecated="0" end="0" />
         </property>
         <property name="modelPath" type="string" var="DEPRECATED_modelDir" >
-            <flags readable="true" writable="true" modelhashexclude="true" deprecated="true" silent="true" />
+            <flags readable="true" modelhashexclude="true" deprecated="true" constant="true" />
             <support start="1" start-deprecated="2" end="2" />
             <replaced-by name="paths.models" />
         </property>
@@ -6445,7 +6445,7 @@ note: the generated see-also section contains the <see-also> items, but also the
             <support start="2" start-deprecated="0" end="0" />
         </property>
         <property name="paths.importExport" type="string" var="importExportDir" >
-            <flags readable="true" writable="true" modelhashexclude="true" silent="true" />
+            <flags readable="true" modelhashexclude="true" constant="true" />
             <label>Import/export path</label>
             <support start="2" start-deprecated="0" end="0" />
             <categories>
@@ -6458,14 +6458,6 @@ note: the generated see-also section contains the <see-also> items, but also the
             <support start="2" start-deprecated="0" end="0" />
             <categories>
                 <category name="scriptRelated" />
-            </categories>
-        </property>
-        <property name="paths.models" type="string" var="modelDir" >
-            <flags readable="true" writable="true" modelhashexclude="true" silent="true" />
-            <label>Model path</label>
-            <support start="2" start-deprecated="0" end="0" />
-            <categories>
-                <category name="model" />
             </categories>
         </property>
         <property name="paths.mujoco" type="string" var="mujocoDir" >
@@ -6496,11 +6488,19 @@ note: the generated see-also section contains the <see-also> items, but also the
             <support start="2" start-deprecated="0" end="0" />
         </property>
         <property name="paths.scenes" type="string" var="sceneDir" >
-            <flags readable="true" writable="true" modelhashexclude="true" silent="true" />
-            <label>Scene path</label>
+            <flags readable="true" modelhashexclude="true" constant="true"/>
+            <label>Scenes path</label>
             <support start="2" start-deprecated="0" end="0" />
             <categories>
                 <category name="importExport" />
+            </categories>
+        </property>
+        <property name="paths.models" type="string" var="modelDir" >
+            <flags readable="true" modelhashexclude="true" constant="true" />
+            <label>Models path</label>
+            <support start="2" start-deprecated="0" end="0" />
+            <categories>
+                <category name="model" />
             </categories>
         </property>
         <property name="paths.settings" type="string" var="settingsDir" >
@@ -6638,7 +6638,7 @@ note: the generated see-also section contains the <see-also> items, but also the
             </see-also>
         </property>
         <property name="scenePath" type="string" var="DEPRECATED_sceneDir" >
-            <flags readable="true" writable="true" modelhashexclude="true" deprecated="true" silent="true" />
+            <flags readable="true" modelhashexclude="true" deprecated="true" constant="true" />
             <support start="1" start-deprecated="2" end="2" />
             <replaced-by name="paths.scenes" />
         </property>
