@@ -18,7 +18,10 @@
   - toppra (optional, some scenes however rely on it)\n \
   - rclpy (optional, some scenes however rely on it)\n \
 (by default, CoppeliaSim uses the python available via <py> or <python3>,\n \
-this can be adjusted in usrset.txt, located in sim.app.paths.settings)"
+this can be adjusted in usrset.txt, located in sim.app.paths.settings)\n \
+\n \
+- ros-<distro>-image-transport package (required when using simROS2)\n \
+- ros-<distro>-example-interfaces package (required when using simROS2)"
 
 #ifndef SIM_EVENT_PROTOCOL_VERSION
 #define SIM_EVENT_PROTOCOL_VERSION 4 // 2 until V4.7, 3 until V4.10, 4 since V4.10+
