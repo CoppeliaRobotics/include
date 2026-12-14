@@ -20,7 +20,6 @@ similar documentation for pure Lua functions. See [below](#lua-comments).
 ## Dependencies
 
 - Python interpreter (3.8 or greater)
-- xsltproc (available via `apt`/`brew`/`choco`)
 - (optional) Python package 'xmlschema' (`python3 -m pip install xmlschema`)
 
 ## Usage
@@ -309,4 +308,3 @@ end
 ## Complete example
 
 See [simExtSkel](https://github.com/CoppeliaRobotics/simExtSkel) for an example of a CoppeliaSim plugin using this framework.
-

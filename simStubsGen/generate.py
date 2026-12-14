@@ -16,7 +16,6 @@ parser.add_argument('--lua-file', action='append', type=str, default=None, help=
 parser.add_argument("--gen-stubs", help='generate C++ stubs', action='store_true')
 parser.add_argument("--gen-lua-xml", help='generate XML translation of Lua docstrings', action='store_true')
 parser.add_argument("--gen-reference-xml", help='generate merged XML (from callbacks.xml and lua.xml)', action='store_true')
-parser.add_argument("--gen-reference-html", help='generate HTML documentation (from reference.xml or callbacks.xml)', action='store_true')
 parser.add_argument("--gen-reference-md", help='generate Markdown documentation (from reference.xml or callbacks.xml)', action='store_true')
 parser.add_argument("--gen-lua-typechecker", help='generate Lua code for type-checking', action='store_true')
 parser.add_argument("--gen-api-index", help='generate api index mapping for CodeEditor plugin', action='store_true')
@@ -62,7 +61,6 @@ if args.gen_all:
     args.gen_stubs = True
     args.gen_lua_xml = True
     args.gen_reference_xml = True
-    args.gen_reference_html = True
     args.gen_reference_md = True
     args.gen_lua_typechecker = True
     args.gen_api_index = True
@@ -140,28 +138,6 @@ if args.gen_reference_xml:
         print('no lua file defined. skipping gen_reference_xml')
     else:
         runtool('merge_xml', args.xml_file, output('lua.xml'), output('reference.xml'))
-
-if args.gen_reference_html:
-    xsltproc_in = input_xml
-    xsltproc_out = output('reference.html')
-    xsltproc_xsl = rel('xsl/reference.xsl')
-    if os.name == 'nt':
-        # on windows xsltproc will raise a I/O error if path contains backslashes
-        xsltproc_in = xsltproc_in.replace('\\', '/')
-        xsltproc_out = xsltproc_out.replace('\\', '/')
-        xsltproc_xsl = xsltproc_xsl.replace('\\', '/')
-    runprogram('xsltproc', '-o', xsltproc_out, xsltproc_xsl, xsltproc_in)
-    if plugin_doc:
-        with open(xsltproc_out, "r", encoding="utf-8") as f:
-            content = f.read()
-        marker = '<!--###PLUGIN_DOC###-->'
-        if marker in content:
-            print(f"adding plugin_doc block to {output('reference.html')}...")
-            content = content.replace(marker, plugin_doc)
-            with open(xsltproc_out, "w", encoding="utf-8") as f:
-                f.write(content)
-        else:
-            print(f"warning: no {marker} marker in {output('reference.html')}")
 
 if args.gen_reference_md:
     runtool('generate_docs_md', '--xml-file', input_xml, '--md-output-file', output('reference.md'))

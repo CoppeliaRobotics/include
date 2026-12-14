@@ -374,7 +374,6 @@ function(COPPELIASIM_GENERATE_STUBS GENERATED_OUTPUT_DIR)
         ${COPPELIASIM_INCLUDE_DIR}/simStubsGen/cpp/stubs.h
         ${COPPELIASIM_INCLUDE_DIR}/simStubsGen/cpp/stubsPlusPlus.cpp
         ${COPPELIASIM_INCLUDE_DIR}/simStubsGen/xsd/callbacks.xsd
-        ${COPPELIASIM_INCLUDE_DIR}/simStubsGen/xsl/reference.xsl
         ${COPPELIASIM_GENERATE_STUBS_XML_FILE}
     )
     if(NOT "${COPPELIASIM_GENERATE_STUBS_LUA_FILE}" STREQUAL "")
