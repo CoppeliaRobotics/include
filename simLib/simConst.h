@@ -7,7 +7,7 @@
 #define SIM_VERSION_MAJOR 4
 #define SIM_VERSION_MINOR 11
 #define SIM_VERSION_PATCH 0
-#define SIM_VERSION_REVNB 0
+#define SIM_VERSION_REVNB 2
 
 #define SIM_REQUIREMENTS "- Python V3.12 or above (best V3.14) with following installed packages:\n \
   - pyzmq\n \
@@ -95,7 +95,7 @@ typedef enum {
 // ----------------------------------------------------------------------------------------------------
 
 // ----------------------------------------------------------------------------------------------------
-#define SCENEOBJECTTYPE \
+#define SCENEOBJECTTYPE_ITEMS \
     X(sceneobject, shape, 0, shape) \
     X(sceneobject, joint, 1, joint) \
     X(sceneobject, graph, 2, graph) \
@@ -110,6 +110,9 @@ typedef enum {
     X(sceneobject, scriptobject, 17, scriptObject) \
     X(sceneobject, marker, 18, marker) \
     X(sceneobject, customsceneobject, 19, customSceneObject) \
+
+#define SCENEOBJECTTYPE \
+    SCENEOBJECTTYPE_ITEMS \
     sim_sceneobject_script = 17, \
 
 typedef enum {
