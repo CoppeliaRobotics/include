@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 // String conversion helpers for the enums declared in simConst.h.
@@ -105,6 +106,32 @@ const std::vector<Entry>& uniqueEntries()
     return uniqueEntries_;
 }
 
+// Some C++ enum class enumerators use an alternative spelling because the
+// original C name is a C++ keyword. Expose the keyword spelling through the
+// string-based API.
+inline const char* publicName(const char* enumName)
+{
+    struct Replacement
+    {
+        const char* from;
+        const char* to;
+    };
+    static constexpr Replacement replacements[] = {
+        {"bool_", "bool"},
+        {"int_", "int"},
+        {"float_", "float"},
+        {"long_", "long"},
+        {"enum_", "enum"},
+        {"default_", "default"},
+    };
+    for (const Replacement& replacement : replacements)
+    {
+        if (std::string_view(enumName) == replacement.from)
+            return replacement.to;
+    }
+    return enumName;
+}
+
 template<typename E>
 std::optional<E> cast(int value)
 {
@@ -121,7 +148,7 @@ std::optional<E> cast(std::string_view name)
 {
     for (const Entry& e : uniqueEntries<E>())
     {
-        if (name == e.name)
+        if (name == publicName(e.name))
             return static_cast<E>(e.value);
     }
     return std::nullopt;
@@ -134,9 +161,22 @@ std::string_view name(E value)
     for (const Entry& e : uniqueEntries<E>())
     {
         if (e.value == intValue)
-            return e.name;
+            return publicName(e.name);
     }
     return std::string_view("");
+}
+
+using NameValuePair = std::pair<std::string, int>;
+
+template<typename E>
+std::vector<NameValuePair> namesAndValues()
+{
+    std::vector<NameValuePair> nameValues;
+    for (const Entry& e : uniqueEntries<E>())
+    {
+        nameValues.emplace_back(publicName(e.name), e.value);
+    }
+    return nameValues;
 }
 
 template<typename E>
@@ -144,7 +184,7 @@ std::map<int, std::string> toStringMap()
 {
     std::map<int, std::string> enumToString;
     for (const Entry& e : uniqueEntries<E>())
-        enumToString.emplace(e.value, e.name);
+        enumToString.emplace(e.value, publicName(e.name));
     return enumToString;
 }
 

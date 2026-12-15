@@ -66,20 +66,19 @@
   </enum>
 
   <enum name="propertyType">
-    <item name="boolean" value="0" />
-    <item name="int32" value="1" />
-    <item name="real" value="2" />
+    <item name="bool" value="0" />
+    <item name="int" value="1" />
+    <item name="float" value="2" />
     <item name="string" value="3" />
     <item name="buffer" value="4" />
     <item name="vector3" value="5" />
     <item name="quaternion" value="6" />
     <item name="pose" value="7" />
     <item name="color3" value="10" />
-    <item name="realArray" value="11" />
+    <item name="floatArray" value="11" />
     <item name="table" value="12" />
-    <item name="int32Array" value="13" />
-    <item name="int32Array2" value="15" />
-    <item name="int64" value="16" />
+    <item name="intArray" value="13" />
+    <item name="long" value="16" />
     <item name="null" value="17" />
     <item name="matrix" value="18" />
     <item name="array" value="19" />
@@ -88,9 +87,9 @@
     <item name="handleArray" value="22" />
     <item name="stringArray" value="23" />
     <item name="group" value="24" />
-    <item name="enumeration" value="25" />
+    <item name="enum" value="25" />
     <item name="color" value="26" />
-    <item name="int64Array" value="27" />
+    <item name="longArray" value="27" />
     <item name="method" value="240" />
   </enum>
 
@@ -289,6 +288,7 @@
     <item name="errors" value="200" />
     <item name="warnings" value="300" />
     <item name="loadInfos" value="400" />
+    <item name="default" value="405" />
     <item name="questions" value="410" />
     <item name="scriptErrors" value="420" />
     <item name="scriptWarnings" value="430" />

@@ -407,7 +407,7 @@ typedef enum {
     X(verbosity, errors, 200, errors) \
     X(verbosity, warnings, 300, warnings) \
     X(verbosity, loadinfos, 400, loadInfos) \
-    X(verbosity, dflt, 400, dflt) \
+    X(verbosity, default, 405, default_) \
     X(verbosity, questions, 410, questions) \
     X(verbosity, scripterrors, 420, scriptErrors) \
     X(verbosity, scriptwarnings, 430, scriptWarnings) \
@@ -426,7 +426,6 @@ typedef enum {
     sim_verbosity_undecorated = 0x0f000,
     sim_verbosity_onlyterminal = 0x10000,
     sim_verbosity_once = 0x20000,
-    sim_verbosity_default = sim_verbosity_dflt,
 } verbosity_enum;
 
 #if defined(__cplusplus) && defined(COPPELIASIM)
@@ -861,20 +860,20 @@ typedef enum {
 
 // ----------------------------------------------------------------------------------------------------
 #define PROPERTYTYPESENUMS \
-    X(propertytype, bool, 0, boolean) \
-    X(propertytype, int, 1, int32) \
-    X(propertytype, float, 2, real) \
+    X(propertytype, bool, 0, bool_) \
+    X(propertytype, int, 1, int_) \
+    X(propertytype, float, 2, float_) \
     X(propertytype, string, 3, string) \
     X(propertytype, buffer, 4, buffer) \
     X(propertytype, vector3, 5, vector3) \
     X(propertytype, quaternion, 6, quaternion) \
     X(propertytype, pose, 7, pose) \
     X(propertytype, color3, 10, color3) \
-    X(propertytype, floatarray, 11, realArray) \
+    X(propertytype, floatarray, 11, floatArray) \
     X(propertytype, table, 12, table) \
-    X(propertytype, intarray, 13, int32Array) \
-    X(propertytype, intarray2, 15, int32Array2) \
-    X(propertytype, long, 16, int64) \
+    X(propertytype, intarray, 13, intArray) \
+    X(propertytype, intarray2, 15, intArray2) \
+    X(propertytype, long, 16, long_) \
     X(propertytype, null, 17, null) \
     X(propertytype, matrix, 18, matrix) \
     X(propertytype, array, 19, array) \
@@ -883,9 +882,9 @@ typedef enum {
     X(propertytype, handlearray, 22, handleArray) \
     X(propertytype, stringarray, 23, stringArray) \
     X(propertytype, group, 24, group) \
-    X(propertytype, enum, 25, enumeration) \
+    X(propertytype, enum, 25, enum_) \
     X(propertytype, color, 26, color) \
-    X(propertytype, longarray, 27, int64Array) \
+    X(propertytype, longarray, 27, longArray) \
     X(propertytype, method, 0xf0, method) \
 
         typedef enum {
