@@ -5,6 +5,7 @@
 #define STUBS_H__INCLUDED
 
 #py if plugin.needs_eigen():
+#include <Eigen/Dense>
 #define SIM_STUBS_GEN_EIGEN
 #py endif
 

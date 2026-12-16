@@ -14,8 +14,6 @@
 #error "The requested version of simLib is not supported by simStubsGen"
 #endif // SIM_STUBS_GEN_USE_SIM_LIB_VERSION
 
-#include <simStubsGen/cpp/common.h>
-
 #include <optional>
 #include <cstring>
 #include <string>
@@ -27,6 +25,8 @@
 #include <boost/lexical_cast.hpp>
 
 #include "stubs.h"
+
+#include <simStubsGen/cpp/common.h>
 
 FuncTracer::FuncTracer(const std::string &f, int l)
     : f_(f),

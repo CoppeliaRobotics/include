@@ -26,7 +26,10 @@ template<typename T> struct TypeTag_grid {};
 struct TypeTag_string {};
 struct TypeTag_buffer {};
 struct TypeTag_vector3 {};
+struct TypeTag_matrix {};
 struct TypeTag_quaternion {};
+struct TypeTag_pose {};
+struct TypeTag_color {};
 struct TypeTag_struct {};
 struct TypeTag_func {};
 
@@ -418,25 +421,189 @@ static void readFromStack(TypeTag_grid<ItemTypeTag>, sim::handle_t stackHandle, 
     }
 }
 
+static void readFromStack(TypeTag_vector3, sim::handle_t stackHandle, std::array<double, 3> *vec, const ReadOptions &rdopt = {})
+{
+    if(sim::getStackVector3(stackHandle, vec) == 1)
+    {
+        sim::popStackItem(stackHandle, 1);
+    }
+    else
+    {
+        throw sim::exception("expected vector3");
+    }
+}
+
 #ifdef SIM_STUBS_GEN_EIGEN
 
 static void readFromStack(TypeTag_vector3, sim::handle_t stackHandle, Eigen::Vector3d *vec, const ReadOptions &rdopt = {})
 {
-    std::vector<double> v;
-    ReadOptions rdopt1;
-    rdopt1.minSize = rdopt1.maxSize = {3};
-    readFromStack(TypeTag_table<TypeTag_double>{}, stackHandle, &v, sim::getStackDoubleTable, rdopt1);
-    (*vec) << v[0], v[1], v[2];
+    std::array<double, 3> v;
+    if (sim::getStackVector3(stackHandle, &v) == 1)
+    {
+        (*vec)[0] = v[0];
+        (*vec)[1] = v[1];
+        (*vec)[2] = v[2];
+        sim::popStackItem(stackHandle, 1);
+    }
+    else
+    {
+        throw sim::exception("expected vector3");
+    }
 }
+
+#endif // SIM_STUBS_GEN_EIGEN
+
+static void readFromStack(TypeTag_matrix, sim::handle_t stackHandle, std::pair<std::array<int, 2>, std::vector<double>> *mtx, const ReadOptions &rdopt = {})
+{
+    if(sim::getStackMatrix(stackHandle, &mtx->second, &mtx->first[0], &mtx->first[1]) == 1)
+    {
+        sim::popStackItem(stackHandle, 1);
+    }
+    else
+    {
+        throw sim::exception("expected matrix");
+    }
+}
+
+#ifdef SIM_STUBS_GEN_EIGEN
+
+static void readFromStack(TypeTag_matrix, sim::handle_t stackHandle, Eigen::MatrixXd *mtx, const ReadOptions &rdopt = {})
+{
+    std::pair<std::array<int, 2>, std::vector<double>> m;
+    if (sim::getStackMatrix(stackHandle, &m.second, &m.first[0], &m.first[1]) == 1)
+    {
+        const int rows = m.first[0];
+        const int cols = m.first[1];
+        mtx->resize(rows, cols);
+
+        // Inverse of the writeToStack flattening: row-major fill.
+        std::size_t k = 0;
+        for (int i = 0; i < rows; ++i)
+        {
+            for (int j = 0; j < cols; ++j)
+            {
+                (*mtx)(i, j) = m.second[k++];
+            }
+        }
+
+        sim::popStackItem(stackHandle, 1);
+    }
+    else
+    {
+        throw sim::exception("expected matrix");
+    }
+}
+
+#endif // SIM_STUBS_GEN_EIGEN
+
+static void readFromStack(TypeTag_quaternion, sim::handle_t stackHandle, std::array<double, 4> *q, const ReadOptions &rdopt = {})
+{
+    if(sim::getStackQuaternion(stackHandle, q) == 1)
+    {
+        sim::popStackItem(stackHandle, 1);
+    }
+    else
+    {
+        throw sim::exception("expected quaternion");
+    }
+}
+
+#ifdef SIM_STUBS_GEN_EIGEN
 
 static void readFromStack(TypeTag_quaternion, sim::handle_t stackHandle, Eigen::Quaterniond *q, const ReadOptions &rdopt = {})
 {
-    std::vector<double> v;
-    ReadOptions rdopt1;
-    rdopt1.minSize = rdopt1.maxSize = {4};
-    readFromStack(TypeTag_table<TypeTag_double>{}, stackHandle, &v, sim::getStackDoubleTable, rdopt1);
-    // note about quaternion order: Eigen=WXYZ, CoppeliaSim=XYZW
-    *q = Eigen::Quaterniond(v[3], v[0], v[1], v[2]);
+    std::array<double, 4> qxyzw;
+    if (sim::getStackQuaternion(stackHandle, &qxyzw) == 1)
+    {
+        // note about quaternion order: Eigen=WXYZ, CoppeliaSim=XYZW
+        q->w() = qxyzw[3];
+        q->x() = qxyzw[0];
+        q->y() = qxyzw[1];
+        q->z() = qxyzw[2];
+        sim::popStackItem(stackHandle, 1);
+    }
+    else
+    {
+        throw sim::exception("expected quaternion");
+    }
+}
+
+#endif // SIM_STUBS_GEN_EIGEN
+
+static void readFromStack(TypeTag_pose, sim::handle_t stackHandle, std::pair<std::array<double, 3>, std::array<double, 4>> *p, const ReadOptions &rdopt = {})
+{
+    std::array<double, 7> p7;
+    if(sim::getStackPose(stackHandle, &p7) == 1)
+    {
+        p->first[0] = p7[0];
+        p->first[1] = p7[1];
+        p->first[2] = p7[2];
+        p->second[0] = p7[3];
+        p->second[1] = p7[4];
+        p->second[2] = p7[5];
+        p->second[3] = p7[6];
+        sim::popStackItem(stackHandle, 1);
+    }
+    else
+    {
+        throw sim::exception("expected pose");
+    }
+}
+
+#ifdef SIM_STUBS_GEN_EIGEN
+
+static void readFromStack(TypeTag_pose, sim::handle_t stackHandle, std::pair<Eigen::Vector3d, Eigen::Quaterniond> *p, const ReadOptions &rdopt = {})
+{
+    std::array<double, 7> p7;
+    if (sim::getStackPose(stackHandle, &p7) == 1)
+    {
+        p->first.x() = p7[0];
+        p->first.y() = p7[1];
+        p->first.z() = p7[2];
+        // note about quaternion order: Eigen=WXYZ, CoppeliaSim=XYZW
+        p->second.w() = p7[6];
+        p->second.x() = p7[3];
+        p->second.y() = p7[4];
+        p->second.z() = p7[5];
+        sim::popStackItem(stackHandle, 1);
+    }
+    else
+    {
+        throw sim::exception("expected pose");
+    }
+}
+
+#endif // SIM_STUBS_GEN_EIGEN
+
+static void readFromStack(TypeTag_color, sim::handle_t stackHandle, std::array<float, 4> *c, const ReadOptions &rdopt = {})
+{
+    if(sim::getStackColor(stackHandle, c) == 1)
+    {
+        sim::popStackItem(stackHandle, 1);
+    }
+    else
+    {
+        throw sim::exception("expected color");
+    }
+}
+
+#ifdef SIM_STUBS_GEN_EIGEN
+
+static void readFromStack(TypeTag_color, sim::handle_t stackHandle, Eigen::Vector4f *c, const ReadOptions &rdopt = {})
+{
+    std::array<float, 4> color;
+    if (sim::getStackColor(stackHandle, &color) == 1)
+    {
+        (*c)[0] = color[0];
+        (*c)[1] = color[1];
+        (*c)[2] = color[2];
+        (*c)[3] = color[3];
+        sim::popStackItem(stackHandle, 1);
+    }
+    else
+    {
+        throw sim::exception("expected color");
+    }
 }
 
 #endif // SIM_STUBS_GEN_EIGEN
@@ -669,19 +836,115 @@ static void writeToStack(TypeTag_grid<ItemTypeTag>, const Grid<T> &grid, sim::ha
     }
 }
 
+static void writeToStack(TypeTag_vector3, const std::array<double, 3> &vec, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    sim::pushVector3OntoStack(stackHandle, vec);
+}
+
 #ifdef SIM_STUBS_GEN_EIGEN
 
 static void writeToStack(TypeTag_vector3, const Eigen::Vector3d &vec, sim::handle_t stackHandle, const WriteOptions &wropt = {})
 {
-    std::vector<double> v {vec.x(), vec.y(), vec.z()};
-    writeToStack(TypeTag_table<TypeTag_double>{}, v, stackHandle, wropt);
+    std::array<double, 3> v;
+    v[0] = vec.x();
+    v[1] = vec.y();
+    v[2] = vec.z();
+    sim::pushVector3OntoStack(stackHandle, v);
 }
+
+#endif // SIM_STUBS_GEN_EIGEN
+
+static void writeToStack(TypeTag_matrix, const std::pair<std::array<int, 2>, std::vector<double>> &mtx, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    sim::pushMatrixOntoStack(stackHandle, mtx.second, mtx.first[0], mtx.first[1]);
+}
+
+#ifdef SIM_STUBS_GEN_EIGEN
+
+static void writeToStack(TypeTag_matrix, const Eigen::MatrixXd &q, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    // Flatten row-major, matching the {rows, cols} pair convention of the
+    // non-Eigen overload. (CoppeliaSim's matrix API is row-major.)
+    const int rows = static_cast<int>(q.rows());
+    const int cols = static_cast<int>(q.cols());
+    std::vector<double> data;
+    data.reserve(static_cast<size_t>(rows) * static_cast<size_t>(cols));
+    for (int i = 0; i < rows; ++i) {
+        for (int j = 0; j < cols; ++j) {
+            data.push_back(q(i, j));
+        }
+    }
+    sim::pushMatrixOntoStack(stackHandle, data, rows, cols);
+}
+
+#endif // SIM_STUBS_GEN_EIGEN
+
+static void writeToStack(TypeTag_quaternion, const std::array<double, 4> &q, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    sim::pushQuaternionOntoStack(stackHandle, q);
+}
+
+#ifdef SIM_STUBS_GEN_EIGEN
 
 static void writeToStack(TypeTag_quaternion, const Eigen::Quaterniond &q, sim::handle_t stackHandle, const WriteOptions &wropt = {})
 {
     // note about quaternion order: Eigen=WXYZ, CoppeliaSim=XYZW
-    std::vector<double> v {q.x(), q.y(), q.z(), q.w()};
-    writeToStack(TypeTag_table<TypeTag_double>{}, v, stackHandle, wropt);
+    std::array<double, 4> qxyzw;
+    qxyzw[0] = q.x();
+    qxyzw[1] = q.y();
+    qxyzw[2] = q.z();
+    qxyzw[3] = q.w();
+    sim::pushQuaternionOntoStack(stackHandle, qxyzw);
+}
+
+#endif // SIM_STUBS_GEN_EIGEN
+
+static void writeToStack(TypeTag_pose, const std::pair<std::array<double, 3>, std::array<double, 4>> &p, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    std::array<double, 7> p7;
+    p7[0] = p.first[0];
+    p7[1] = p.first[1];
+    p7[2] = p.first[2];
+    p7[3] = p.second[0];
+    p7[4] = p.second[1];
+    p7[5] = p.second[2];
+    p7[6] = p.second[3];
+    sim::pushPoseOntoStack(stackHandle, p7);
+}
+
+#ifdef SIM_STUBS_GEN_EIGEN
+
+static void writeToStack(TypeTag_pose, const std::pair<Eigen::Vector3d, Eigen::Quaterniond> &p, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    std::array<double, 7> p7;
+    p7[0] = p.first.x();
+    p7[1] = p.first.y();
+    p7[2] = p.first.z();
+    // note about quaternion order: Eigen=WXYZ, CoppeliaSim=XYZW
+    p7[3] = p.second.x();
+    p7[4] = p.second.y();
+    p7[5] = p.second.z();
+    p7[6] = p.second.w();
+    sim::pushPoseOntoStack(stackHandle, p7);
+}
+
+#endif // SIM_STUBS_GEN_EIGEN
+
+static void writeToStack(TypeTag_color, const std::array<float, 4> &color, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    sim::pushColorOntoStack(stackHandle, color);
+}
+
+#ifdef SIM_STUBS_GEN_EIGEN
+
+static void writeToStack(TypeTag_color, const Eigen::Vector4f &q, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    std::array<float, 4> color;
+    color[0] = q[0];
+    color[1] = q[1];
+    color[2] = q[2];
+    color[3] = q[3];
+    sim::pushColorOntoStack(stackHandle, color);
 }
 
 #endif // SIM_STUBS_GEN_EIGEN

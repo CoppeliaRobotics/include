@@ -89,6 +89,7 @@
         <xsd:attribute name="size" type="sizeconstraints" />
         <xsd:attribute name="default" type="xsd:string" />
         <xsd:attribute name="nullable" type="xsd:boolean" />
+        <xsd:attribute name="storage" type="xsd:string" />
     </xsd:complexType>
 
     <xsd:complexType name="funcParamSpec">
