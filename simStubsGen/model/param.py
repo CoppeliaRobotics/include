@@ -31,6 +31,8 @@ class Param(object):
         self.write_in = True
         self.write_out = True
 
+        self.storage = node.attrib.get('storage')
+
     def typetag(self):
         return 'TypeTag'
 
@@ -338,18 +340,57 @@ class ParamGrid(Param):
 class ParamVector3(Param):
     def __init__(self, plugin, node):
         super(ParamVector3, self).__init__(plugin, node)
-        self.ctype_base = 'Eigen::Vector3d'
+        if self.storage == 'eigen':
+            self.ctype_base = 'Eigen::Vector3d'
+        else:
+            self.ctype_base = 'std::array<double, 3>'
 
     def typetag(self):
         return 'TypeTag_vector3'
 
+class ParamMatrix(Param):
+    def __init__(self, plugin, node):
+        super(ParamMatrix, self).__init__(plugin, node)
+        if self.storage == 'eigen':
+            self.ctype_base = 'Eigen::MatrixXd'
+        else:
+            self.ctype_base = 'std::pair<std::array<int, 2>, std::vector<double>>'
+
+    def typetag(self):
+        return 'TypeTag_matrix'
+
 class ParamQuaternion(Param):
     def __init__(self, plugin, node):
         super(ParamQuaternion, self).__init__(plugin, node)
-        self.ctype_base = 'Eigen::Quaterniond'
+        if self.storage == 'eigen':
+            self.ctype_base = 'Eigen::Quaterniond'
+        else:
+            self.ctype_base = 'std::array<double, 4>'
 
     def typetag(self):
         return 'TypeTag_quaternion'
+
+class ParamPose(Param):
+    def __init__(self, plugin, node):
+        super(ParamPose, self).__init__(plugin, node)
+        if self.storage == 'eigen':
+            self.ctype_base = 'std::pair<Eigen::Vector3d, Eigen::Quaterniond>'
+        else:
+            self.ctype_base = 'std::pair<std::array<double, 3>, std::array<double, 4>>'
+
+    def typetag(self):
+        return 'TypeTag_pose'
+
+class ParamColor(Param):
+    def __init__(self, plugin, node):
+        super(ParamColor, self).__init__(plugin, node)
+        if self.storage == 'eigen':
+            self.ctype_base = 'Eigen::Vector4f'
+        else:
+            self.ctype_base = 'std::array<float, 4>'
+
+    def typetag(self):
+        return 'TypeTag_color'
 
 Param.register_type('any', Param)
 Param.register_type('int', ParamInt)
@@ -370,5 +411,8 @@ Param.register_type('float[]', ParamArray)
 Param.register_type('double[]', ParamArray)
 Param.register_type('string[]', ParamArray)
 Param.register_type('grid', ParamGrid)
-Param.register_type('vector3d', ParamVector3)
+Param.register_type('vector3', ParamVector3)
+Param.register_type('matrix', ParamMatrix)
 Param.register_type('quaternion', ParamQuaternion)
+Param.register_type('pose', ParamPose)
+Param.register_type('color', ParamColor)
