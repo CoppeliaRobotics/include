@@ -194,7 +194,13 @@ for lua_file in args.lua_file or []:
                                 error(f'bad arguments: must be: @{tag} <typeSpec> <name> [description]')
                         else:
                             # was in the form @arg simpletype name [descr]
-                            if m := re.match(r'(\w+)\s+(\w+)\s*(.*?)$', line):
+                            # simpletype may include an array suffix:
+                            #   float[], float[3], float[3..*], float[4..7], float[*]
+                            if m := re.match(
+                                r'(\w+(?:\[(?:\*|\d+(?:\.\.(?:\d+|\*))?)?\])?)'
+                                r'\s+(\w+)\s*(.*?)$',
+                                line,
+                            ):
                                 dtype, name, description = m.groups()
                                 typeSpec = {'type': dtype}
                             elif m := re.match(r'table\.(\w+)\s+(\w+)\s*(.*?)$', line):

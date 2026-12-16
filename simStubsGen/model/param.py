@@ -1,4 +1,5 @@
 from .parse import *
+import re
 
 class Param(object):
     mapping = {}
@@ -53,14 +54,73 @@ class Param(object):
     def register_type(dtype, clazz):
         Param.mapping[dtype] = clazz
 
+    _ARRAY_TYPE_RE = re.compile(r'([A-Za-z_]\w*)(?:\[([^\]]*)\])?$')
+
+    @staticmethod
+    def parse_array_type(type_spec: str):
+        """
+        Parse an array type specification like:
+            'int'           -> ('int',    False, 0, -1)   # scalar, not an array
+            'int[]'         -> ('int',    True,  0, -1)   # array, unbounded
+            'int[*]'        -> ('int',    True,  0, -1)   # array, unbounded
+            'float[4]'      -> ('float',  True,  4,  4)   # array, exact size
+            'string[2..*]'  -> ('string', True,  2, -1)   # array, lower bound, unbounded
+            'int[1..5]'     -> ('int',    True,  1,  5)   # array, bounded range
+
+        Returns (item_type, is_array, min_size, max_size), with max_size == -1
+        meaning "unbounded" (matching ParamTable's sentinel). For scalar types
+        (is_array == False) min/max are reported as (0, -1) but are meaningless —
+        check is_array before using them.
+        """
+
+        m = Param._ARRAY_TYPE_RE.fullmatch(type_spec.strip())
+        if not m:
+            raise ValueError(f"invalid array type: {type_spec!r}")
+
+        item_type, size_spec = m.group(1), m.group(2)
+        is_array = size_spec is not None          # [] or [..] present?
+        if not is_array:
+            return item_type, False, 0, -1
+
+        # Defaults mirror ParamTable.__init__
+        min_size, max_size = 0, -1
+
+        size_spec = size_spec.strip()
+        if size_spec:                              # non-empty brackets
+            parts = [p.strip() for p in size_spec.split('..')]
+            if len(parts) == 2:
+                if parts[0] == '' or parts[1] == '':
+                    raise ValueError(f"both bounds required in {size_spec!r}")
+                min_size = int(parts[0])
+                max_size = -1 if parts[1] == '*' else int(parts[1])
+            elif parts[0] != '*':
+                min_size = max_size = int(parts[0])
+            # parts == ['*']: keep defaults (0, -1)
+
+        if min_size < 0:
+            raise ValueError(f"min size must be non-negative: {min_size}")
+        if max_size != -1 and max_size < min_size:
+            raise ValueError(f"max size {max_size} < min size {min_size}")
+
+        return item_type, True, min_size, max_size
+
     @staticmethod
     def factory(plugin, node):
         if 'type' not in node.attrib:
             raise ValueError('attribute "type" is missing in <param>')
-        dtype = node.attrib['type']
+
+        dtype: str = node.attrib['type']
+        kwargs = {}
+
+        itype, is_array, size_min, size_max = Param.parse_array_type(dtype)
+        if is_array:
+            dtype = f'{itype}[]'
+            kwargs.update(item_type=itype, size_min=size_min, size_max=size_max)
+
         if dtype not in Param.mapping:
             print('ERROR: type "{}" not found in mapping; valid types are: {}'.format(dtype, ', '.join('"%s"' % k for k in Param.mapping.keys())))
-        return Param.mapping[dtype](plugin, node)
+
+        return Param.mapping[dtype](plugin, node, **kwargs)
 
     def declaration(self):
         return '{} {}'.format(self.ctype(), self.name)
@@ -152,8 +212,14 @@ class ParamBool(Param):
         return 'TypeTag_bool'
 
 class ParamTable(Param):
+    DEPRECATED = False
+
     def __init__(self, plugin, node):
         super(ParamTable, self).__init__(plugin, node)
+
+        if ParamTable.DEPRECATED:
+            print('WARNING: param type "table" is deprecated; use one of: ' + ', '.join('"%s"' % k for k in Param.mapping.keys() if k.endswith('[]')))
+
         self.itype = node.attrib.get('item-type', None)
         if self.itype is not None:
             self.ctype_base = 'std::vector< %s >' % self.item_dummy().ctype()
@@ -176,6 +242,47 @@ class ParamTable(Param):
         if self.itype is None:
             self.write_in = False
             self.write_out = False
+
+    def typetag(self):
+        return f'TypeTag_table<{self.item_dummy().typetag()}>'
+
+    def item_dummy(self):
+        n = type('dummyNode', (object,), dict(
+            tag = 'param',
+            attrib = {'name': 'dummy', 'type': self.itype},
+            find = lambda _: None, # called by parse.read_description
+        ))
+        return Param.factory(self.plugin, n)
+
+    def htype(self):
+        if self.itype:
+            return f'{self.item_dummy().htype()}[{self.size}]'
+        elif self.size:
+            return f'any[{self.size}]'
+        else:
+            return 'map'
+
+class ParamArray(Param):
+    def __init__(self, plugin, node, item_type: str | None, size_min: int = 0, size_max: int = -1):
+        super(ParamArray, self).__init__(plugin, node)
+        self.itype = item_type
+        self.ctype_base = 'std::vector< %s >' % self.item_dummy().ctype()
+
+        self.minsize = size_min
+        self.maxsize = size_max
+        #self.size = ...
+        if self.minsize < 0:
+            raise ValueError('Invalid min-size: cannot be negative')
+
+        if self.itype is None:
+            self.write_in = False
+            self.write_out = False
+
+    @property
+    def size(self):
+        if (self.minsize, self.maxsize) == (0, -1): return ''
+        if self.minsize == self.maxsize: return str(self.minsize)
+        return f'{self.minsize}..{"*" if self.maxsize == -1 else self.maxsize}'
 
     def typetag(self):
         return f'TypeTag_table<{self.item_dummy().typetag()}>'
@@ -251,6 +358,13 @@ Param.register_type('buffer', ParamBuffer)
 Param.register_type('func', ParamFunc)
 Param.register_type('bool', ParamBool)
 Param.register_type('table', ParamTable)
+Param.register_type('any[]', ParamArray)
+Param.register_type('int[]', ParamArray)
+Param.register_type('long[]', ParamArray)
+Param.register_type('handle[]', ParamArray)
+Param.register_type('float[]', ParamArray)
+Param.register_type('double[]', ParamArray)
+Param.register_type('string[]', ParamArray)
 Param.register_type('grid', ParamGrid)
 Param.register_type('vector3d', ParamVector3)
 Param.register_type('quaternion', ParamQuaternion)

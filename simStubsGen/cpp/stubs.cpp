@@ -130,7 +130,9 @@ void readFromStack(TypeTag_struct, int stack, `struct.name` *value, const ReadOp
                 addStubsDebugLog("readFromStack(`struct.name`): reading field \"`field.name`\" (`field.ctype()`)...");
                 try
                 {
-#py if isinstance(field, (model.ParamTable, model.ParamGrid)):
+#py if isinstance(field, model.ParamArray):
+                    readFromStack(`field.typetag()`{}, stack, &(value->`field.name`), ReadOptions().setBounds(0, `field.minsize`, `field.maxsize`));
+#py elif isinstance(field, (model.ParamTable, model.ParamGrid)):
                     readFromStack(`field.typetag()`{}, stack, &(value->`field.name`), ReadOptions().setBounds("`field.size`"));
 #py else:
                     readFromStack(`field.typetag()`{}, stack, &(value->`field.name`));
@@ -327,7 +329,9 @@ void `cmd.c_name`_callback(SScriptCallBack *p)
             try
             {
                 sim::moveStackItemToTop(p->stackID, 0);
-#py if isinstance(p, (model.ParamTable, model.ParamGrid)):
+#py if isinstance(p, model.ParamArray):
+                readFromStack(`p.typetag()`{}, p->stackID, &(in_args.`p.name`), ReadOptions().setBounds(0, `p.minsize`, `p.maxsize`));
+#py elif isinstance(p, (model.ParamTable, model.ParamGrid)):
                 readFromStack(`p.typetag()`{}, p->stackID, &(in_args.`p.name`), ReadOptions().setBounds("`p.size`"));
 #py else:
                 readFromStack(`p.typetag()`{}, p->stackID, &(in_args.`p.name`));
@@ -456,7 +460,9 @@ bool `fn.c_name`(int scriptId, const char *func, `fn.c_in_name` *in_args, `fn.c_
         try
         {
             sim::moveStackItemToTop(stackID, 0);
-#py if isinstance(p, (model.ParamTable, model.ParamGrid)):
+#py if isinstance(p, model.ParamArray):
+            readFromStack(`p.typetag()`{}, stackID, &(out_args->`p.name`), ReadOptions().setBounds(0, `p.minsize`, `p.maxsize`));
+#py elif isinstance(p, (model.ParamTable, model.ParamGrid)):
             readFromStack(`p.typetag()`{}, stackID, &(out_args->`p.name`), ReadOptions().setBounds("`p.size`"));
 #py else:
             readFromStack(`p.typetag()`{}, stackID, &(out_args->`p.name`));
