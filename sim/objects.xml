@@ -5763,11 +5763,24 @@ note: the generated see-also section contains the <see-also> items, but also the
                         <ul>
                             <li>sinceTime (float, defaults to 0.0): only messages generated after that time are retrieved (or all when 0.0)</li>
                             <li>script (handle, defaults to -1): only messages generated from that script are retrieved (or all when -1)</li>
-                            <li>verbosity (string, defaults to "all"): the verbosity threshold. Allowed values are "all", "warnings" and "errors"</li>
+                            <li><a href="../apiConstants.md#verbosity">verbosity</a> (int, defaults to sim.verbosity.traceAll): the verbosity threshold</li>
+                            <li>clear (bool, defaults to false): clears the retrieved messages, which won't be available in a subsequent call</li>
                         </ul>
                     </description>
                 </param>
             </params>
+            <returns>
+                <param name="data" type="any[]">
+                    <description>
+                        an array holding messages. Each array entry holds a map with following fields:
+                        <ul>
+                            <li>msg (string): the message</li>
+                            <li>origin (handle): the origin of the message. Can be nil</li>
+                            <li><a href="../apiConstants.md#verbosity">verbosity</a> (int): the verbosity of the message</li>
+                        </ul>
+                    </description>
+                </param>
+            </returns>
             <support start="2" start-deprecated="0" end="0" />
             <categories>
                 <category name="scriptRelated" />
