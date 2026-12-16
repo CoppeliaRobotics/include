@@ -18,8 +18,8 @@ class ScriptFunction(object):
         self.description = read_description(node, plugin.name)
 
         # documentation flags (see reference.xsl and generate_docs_md.py):
-        self.skip_documentation = read_flag(node, 'skip-documentation')
-        self.deprecated = read_flag(node, 'deprecated')
+        self.skip_documentation = read_bool(node, 'skip-documentation')
+        self.deprecated = read_bool(node, 'deprecated')
 
         self.clear_stack_after_reading_input = True
 

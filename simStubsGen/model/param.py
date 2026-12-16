@@ -21,9 +21,13 @@ class Param(object):
         self.dtype = node.attrib['type']
 
         self.ctype_base = self.dtype
+
+        self.nullable = read_bool(node, 'nullable')
+
         self.default = node.attrib.get('default', None)
-        self.skip = node.attrib.get('skip', 'false').lower() in ('true', 'yes', '1')
-        self.nullable = node.attrib.get('nullable', 'false').lower() in ('true', 'yes', '1')
+
+        self.skip = read_bool(node, 'skip')
+
         self.write_in = True
         self.write_out = True
 

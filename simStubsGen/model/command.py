@@ -18,9 +18,9 @@ class Command(object):
         self.description = read_description(node, plugin.name)
 
         # documentation flags (see reference.xsl and generate_docs_md.py):
-        self.skip_documentation = read_flag(node, 'skip-documentation')
-        self.deprecated = read_flag(node, 'deprecated')
-        self.lua_only = read_flag(node, 'lua-only')
+        self.skip_documentation = read_bool(node, 'skip-documentation')
+        self.deprecated = read_bool(node, 'deprecated')
+        self.lua_only = read_bool(node, 'lua-only')
 
         self.clear_stack_after_reading_input = True
         self.clear_stack_before_writing_output = True

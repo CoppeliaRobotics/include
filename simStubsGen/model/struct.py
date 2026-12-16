@@ -24,7 +24,7 @@ class Struct(object):
         self.categories = read_categories(node)
 
         # documentation flags (see reference.xsl and generate_docs_md.py):
-        self.skip_documentation = read_flag(node, 'skip-documentation')
-        self.deprecated = read_flag(node, 'deprecated')
+        self.skip_documentation = read_bool(node, 'skip-documentation')
+        self.deprecated = read_bool(node, 'deprecated')
 
         Param.register_type(self.name, lambda plugin, node: ParamStruct(plugin, node, self.name))

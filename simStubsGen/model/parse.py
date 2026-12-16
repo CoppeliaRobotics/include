@@ -92,7 +92,13 @@ def read_categories(node):
         categories.append(catnode.attrib['name'])
     return categories
 
-def read_flag(node, name):
+def read_bool(node, name, default=False):
     if not isinstance(node, ET.Element):
         return False
-    return node.attrib.get(name, '').strip().lower() in ('true', '1')
+    s = node.attrib.get(name)
+    if s:
+        s = s.strip()
+        if s in ('true', '1'): return True
+        if s in ('false', '0'): return False
+        raise ValueError(f'invalid bool value in XML attribute: {s!s}')
+    return default
