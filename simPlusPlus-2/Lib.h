@@ -351,6 +351,10 @@ namespace sim
 
     void pushInt64OntoStack(handle_t stackHandle, long_t value);
 
+    void pushFloatOntoStack(handle_t stackHandle, float value);
+
+    void pushDoubleOntoStack(handle_t stackHandle, double value);
+
     void pushStringOntoStack(handle_t stackHandle, const char *value, int stringSize);
     void pushStringOntoStack(handle_t stackHandle, const std::string &value);
     void pushTextOntoStack(handle_t stackHandle, const char *value);
@@ -368,6 +372,41 @@ namespace sim
 
     void pushInt64TableOntoStack(handle_t stackHandle, const long_t *values, int valueCnt);
     void pushInt64TableOntoStack(handle_t stackHandle, const std::vector<long_t> &values);
+
+    void pushFloatTableOntoStack(handle_t stackHandle, const float *values, int valueCnt);
+    void pushFloatTableOntoStack(handle_t stackHandle, const std::vector<float> &values);
+
+    void pushDoubleTableOntoStack(handle_t stackHandle, const double *values, int valueCnt);
+    void pushDoubleTableOntoStack(handle_t stackHandle, const std::vector<double> &values);
+
+    void pushVector3OntoStack(handle_t stackHandle, const double *values);
+    void pushVector3OntoStack(handle_t stackHandle, const std::vector<double> &values);
+    void pushVector3OntoStack(handle_t stackHandle, const std::array<double, 3> values);
+
+    void pushMatrixOntoStack(handle_t stackHandle, const double *values, int rows, int cols);
+    void pushMatrixOntoStack(handle_t stackHandle, const std::vector<double> &values, int rows, int cols);
+
+    void pushQuaternionOntoStack(handle_t stackHandle, const double *values);
+    void pushQuaternionOntoStack(handle_t stackHandle, const std::vector<double> &values);
+    void pushQuaternionOntoStack(handle_t stackHandle, const std::array<double, 4> values);
+
+    void pushPoseOntoStack(handle_t stackHandle, const double *values);
+    void pushPoseOntoStack(handle_t stackHandle, const std::vector<double> &values);
+    void pushPoseOntoStack(handle_t stackHandle, const std::array<double, 7> values);
+
+    void pushColorOntoStack(handle_t stackHandle, const float *values);
+    void pushColorOntoStack(handle_t stackHandle, const std::vector<float> &values);
+    void pushColorOntoStack(handle_t stackHandle, const std::array<float, 3> values);
+    void pushColorOntoStack(handle_t stackHandle, const std::array<float, 4> values);
+    void pushColorOntoStack(handle_t stackHandle, const double *values);
+    void pushColorOntoStack(handle_t stackHandle, const std::vector<double> &values);
+    void pushColorOntoStack(handle_t stackHandle, const std::array<double, 3> values);
+    void pushColorOntoStack(handle_t stackHandle, const std::array<double, 4> values);
+
+    void pushHandleOntoStack(handle_t stackHandle, handle_t handleValue);
+
+    void pushHandleArrayOntoStack(handle_t stackHandle, const handle_t *values, int valueCnt);
+    void pushHandleArrayOntoStack(handle_t stackHandle, const std::vector<handle_t> &values);
 
     void pushTableOntoStack(handle_t stackHandle);
 
@@ -387,6 +426,10 @@ namespace sim
 
     int getStackInt64Value(handle_t stackHandle, long_t *numberValue);
 
+    int getStackFloatValue(handle_t stackHandle, float *numberValue);
+
+    int getStackDoubleValue(handle_t stackHandle, double *numberValue);
+
     char * getStackStringValue(handle_t stackHandle, int *stringSize);
     int getStackStringValue(handle_t stackHandle, std::string *stringValue);
 
@@ -401,6 +444,35 @@ namespace sim
     int getStackInt32Table(handle_t stackHandle, std::vector<int> *v);
 
     int getStackInt64Table(handle_t stackHandle, long_t *array, int count);
+
+    int getStackFloatTable(handle_t stackHandle, float *array, int count);
+    int getStackFloatTable(handle_t stackHandle, std::vector<float> *v);
+
+    int getStackDoubleTable(handle_t stackHandle, double *array, int count);
+    int getStackDoubleTable(handle_t stackHandle, std::vector<double> *v);
+
+    double * getStackVector3(handle_t stackHandle);
+    int getStackVector3(handle_t stackHandle, std::array<double, 3> *v);
+
+    double * getStackMatrix(handle_t stackHandle, int *rows, int *cols);
+    int getStackMatrix(handle_t stackHandle, std::vector<double> *v, int *rows, int *cols);
+
+    double * getStackQuaternion(handle_t stackHandle);
+    int getStackQuaternion(handle_t stackHandle, std::array<double, 4> *v);
+
+    double * getStackPose(handle_t stackHandle);
+    int getStackPose(handle_t stackHandle, std::array<double, 7> *v);
+
+    float * getStackColor(handle_t stackHandle);
+    int getStackColor(handle_t stackHandle, std::array<float, 3> *v);
+    int getStackColor(handle_t stackHandle, std::array<float, 4> *v);
+    int getStackColor(handle_t stackHandle, std::array<double, 3> *v);
+    int getStackColor(handle_t stackHandle, std::array<double, 4> *v);
+
+    int getStackHandleValue(handle_t stackHandle, handle_t *numberValue);
+
+    int getStackHandleArray(handle_t stackHandle, handle_t *array, int count);
+    int getStackHandleArray(handle_t stackHandle, std::vector<handle_t> *v);
 
     void unfoldStackTable(handle_t stackHandle);
 
@@ -464,16 +536,6 @@ namespace sim
     bool checkExecAuthorization(const char *what, const char *args);
     bool checkExecAuthorization(const std::string &what, const std::string &args);
 
-    void pushFloatOntoStack(handle_t stackHandle, float value);
-
-    void pushFloatTableOntoStack(handle_t stackHandle, const float *values, int valueCnt);
-    void pushFloatTableOntoStack(handle_t stackHandle, const std::vector<float> &values);
-
-    int getStackFloatValue(handle_t stackHandle, float *numberValue);
-
-    int getStackFloatTable(handle_t stackHandle, float *array, int count);
-    int getStackFloatTable(handle_t stackHandle, std::vector<float> *v);
-
     // getVisionSensorDepth
 
     // setVisionSensorDepth
@@ -485,16 +547,6 @@ namespace sim
     // ruckigVel
 
     // ruckigStep
-
-    void pushDoubleOntoStack(handle_t stackHandle, double value);
-
-    void pushDoubleTableOntoStack(handle_t stackHandle, const double *values, int valueCnt);
-    void pushDoubleTableOntoStack(handle_t stackHandle, const std::vector<double> &values);
-
-    int getStackDoubleValue(handle_t stackHandle, double *numberValue);
-
-    int getStackDoubleTable(handle_t stackHandle, double *array, int count);
-    int getStackDoubleTable(handle_t stackHandle, std::vector<double> *v);
 
     // floatingViewRemove
 

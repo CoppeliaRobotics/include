@@ -824,6 +824,26 @@ void pushInt64OntoStack(handle_t stackHandle, long_t value)
     addStackDebugDump(stackHandle);
 }
 
+void pushFloatOntoStack(handle_t stackHandle, float value)
+{
+    addStackDebugLog("simPushFloatOntoStack %f", value);
+
+    if(simPushFloatOntoStack(stackHandle, value) == -1)
+        throw api_error("simPushFloatOntoStack");
+
+    addStackDebugDump(stackHandle);
+}
+
+void pushDoubleOntoStack(handle_t stackHandle, double value)
+{
+    addStackDebugLog("simPushDoubleOntoStack %g", value);
+
+    if(simPushDoubleOntoStack(stackHandle, value) == -1)
+        throw api_error("simPushDoubleOntoStack");
+
+    addStackDebugDump(stackHandle);
+}
+
 void pushStringOntoStack(handle_t stackHandle, const char *value, int stringSize)
 {
     addStackDebugLog("simPushStringOntoStack \"%s\" [%d]", value, stringSize);
@@ -927,6 +947,234 @@ void pushInt64TableOntoStack(handle_t stackHandle, const long_t *values, int val
 void pushInt64TableOntoStack(handle_t stackHandle, const std::vector<long_t> &values)
 {
     pushInt64TableOntoStack(stackHandle, values.data(), values.size());
+}
+
+void pushFloatTableOntoStack(handle_t stackHandle, const float *values, int valueCnt)
+{
+    addStackDebugLog("simPushFloatTableOntoStack <%d values>", valueCnt);
+
+    if(simPushFloatTableOntoStack(stackHandle, values, valueCnt) == -1)
+        throw api_error("simPushFloatTableOntoStack");
+
+    addStackDebugDump(stackHandle);
+}
+
+void pushFloatTableOntoStack(handle_t stackHandle, const std::vector<float> &values)
+{
+    pushFloatTableOntoStack(stackHandle, values.data(), values.size());
+}
+
+void pushDoubleTableOntoStack(handle_t stackHandle, const double *values, int valueCnt)
+{
+    addStackDebugLog("simPushDoubleTableOntoStack <%d values>", valueCnt);
+
+    if(simPushDoubleTableOntoStack(stackHandle, values, valueCnt) == -1)
+        throw api_error("simPushDoubleTableOntoStack");
+
+    addStackDebugDump(stackHandle);
+}
+
+void pushDoubleTableOntoStack(handle_t stackHandle, const std::vector<double> &values)
+{
+    pushDoubleTableOntoStack(stackHandle, values.data(), values.size());
+}
+
+void pushVector3OntoStack(handle_t stackHandle, const double *values)
+{
+#ifdef HAVE_SIMPUSHVECTOR3ONTOSTACK
+    addStackDebugLog("simPushVector3OntoStack <%d values>", valueCnt);
+
+    if(simPushVector3OntoStack(stackHandle, values) == -1)
+        throw api_error("simPushVector3OntoStack");
+#else
+    addStackDebugLog("simPushMatrixOntoStack <%d values>", valueCnt);
+
+    if(simPushMatrixOntoStack(stackHandle, values, 3, 1) == -1)
+        throw api_error("simPushMatrixOntoStack");
+#endif
+
+    addStackDebugDump(stackHandle);
+}
+
+void pushVector3OntoStack(handle_t stackHandle, const std::vector<double> &values)
+{
+    if(values.size() != 3)
+        throw std::invalid_argument("pushVector3OntoStack: expected 3 values");
+
+    pushVector3OntoStack(stackHandle, values.data());
+}
+
+void pushVector3OntoStack(handle_t stackHandle, const std::array<double, 3> values)
+{
+    pushVector3OntoStack(stackHandle, values.data());
+}
+
+void pushMatrixOntoStack(handle_t stackHandle, const double *values, int rows, int cols)
+{
+    addStackDebugLog("simPushMatrixOntoStack <%dx%d>", rows, cols);
+
+    if(simPushMatrixOntoStack(stackHandle, values, rows, cols) == -1)
+        throw api_error("simPushMatrixOntoStack");
+
+    addStackDebugDump(stackHandle);
+}
+
+void pushMatrixOntoStack(handle_t stackHandle, const std::vector<double> &values, int rows, int cols)
+{
+    if(values.size() != static_cast<size_t>(rows) * static_cast<size_t>(cols))
+        throw std::invalid_argument("pushMatrixOntoStack: size mismatch");
+
+    pushMatrixOntoStack(stackHandle, values.data(), rows, cols);
+}
+
+void pushQuaternionOntoStack(handle_t stackHandle, const double *values)
+{
+    addStackDebugLog("simPushQuaternionOntoStack");
+
+    if(simPushQuaternionOntoStack(stackHandle, values) == -1)
+        throw api_error("simPushQuaternionOntoStack");
+
+    addStackDebugDump(stackHandle);
+}
+
+void pushQuaternionOntoStack(handle_t stackHandle, const std::vector<double> &values)
+{
+    if(values.size() != 4)
+        throw std::invalid_argument("pushQuaternionOntoStack: expected 4 values");
+
+    pushQuaternionOntoStack(stackHandle, values.data());
+}
+
+void pushQuaternionOntoStack(handle_t stackHandle, const std::array<double, 4> values)
+{
+    pushQuaternionOntoStack(stackHandle, values.data());
+}
+
+void pushPoseOntoStack(handle_t stackHandle, const double *values)
+{
+    addStackDebugLog("simPushPoseOntoStack");
+
+    if(simPushPoseOntoStack(stackHandle, values) == -1)
+        throw api_error("simPushPoseOntoStack");
+
+    addStackDebugDump(stackHandle);
+}
+
+void pushPoseOntoStack(handle_t stackHandle, const std::vector<double> &values)
+{
+    if(values.size() != 7)
+        throw std::invalid_argument("pushPoseOntoStack: expected 7 values");
+
+    pushPoseOntoStack(stackHandle, values.data());
+}
+
+void pushPoseOntoStack(handle_t stackHandle, const std::array<double, 7> values)
+{
+    pushPoseOntoStack(stackHandle, values.data());
+}
+
+void pushColorOntoStack(handle_t stackHandle, const float *values)
+{
+    addStackDebugLog("simPushColor4OntoStack");
+
+    if(simPushColor4OntoStack(stackHandle, values) == -1)
+        throw api_error("simPushColor4OntoStack");
+
+    addStackDebugDump(stackHandle);
+}
+
+void pushColorOntoStack(handle_t stackHandle, const std::vector<float> &values)
+{
+    if(values.size() == 3)
+    {
+        const float values4[4] = {values[0], values[1], values[2], 1.0f};
+        pushColorOntoStack(stackHandle, values4);
+    }
+    else if(values.size() == 4)
+        pushColorOntoStack(stackHandle, values);
+    else
+        throw std::invalid_argument("pushColorOntoStack: expected 3 or 4 values");
+}
+
+void pushColorOntoStack(handle_t stackHandle, const std::array<float, 3> values)
+{
+    const float values4[4] = {values[0], values[1], values[2], 1.0f};
+    pushColorOntoStack(stackHandle, values4);
+}
+
+void pushColorOntoStack(handle_t stackHandle, const std::array<float, 4> values)
+{
+    pushColorOntoStack(stackHandle, values.data());
+}
+
+void pushColorOntoStack(handle_t stackHandle, const double *values)
+{
+    const float values4[4] = {
+        static_cast<float>(values[0]),
+        static_cast<float>(values[1]),
+        static_cast<float>(values[2]),
+        static_cast<float>(values[3]),
+    };
+    pushColorOntoStack(stackHandle, values4);
+}
+
+void pushColorOntoStack(handle_t stackHandle, const std::vector<double> &values)
+{
+    if(values.size() == 3)
+    {
+        const double values4[4] = {values[0], values[1], values[2], 1.0f};
+        pushColorOntoStack(stackHandle, values4);
+    }
+    else if(values.size() == 4)
+        pushColorOntoStack(stackHandle, values.data());
+    else
+        throw std::invalid_argument("pushColorOntoStack: expected 3 or 4 values");
+}
+
+void pushColorOntoStack(handle_t stackHandle, const std::array<double, 3> values)
+{
+    const double values4[4] = {values[0], values[1], values[2], 1.0f};
+    pushColorOntoStack(stackHandle, values4);
+}
+
+void pushColorOntoStack(handle_t stackHandle, const std::array<double, 4> values)
+{
+    pushColorOntoStack(stackHandle, values.data());
+}
+
+void pushHandleOntoStack(handle_t stackHandle, handle_t handleValue)
+{
+    addStackDebugLog("simPushHandleOntoStack %lld", static_cast<long long>(handleValue));
+
+#ifdef HAVE_SIMPUSHHANDLEONTOSTACK
+    if(simPushHandleOntoStack(stackHandle, handleValue) == -1)
+        throw api_error("simPushHandleOntoStack");
+#else
+    if(simPushInt32OntoStack(stackHandle, handleValue) == -1)
+        throw api_error("simPushInt32OntoStack");
+#endif
+
+    addStackDebugDump(stackHandle);
+}
+
+void pushHandleArrayOntoStack(handle_t stackHandle, const handle_t *values, int valueCnt)
+{
+    addStackDebugLog("simPushHandleArrayOntoStack <%d values>", valueCnt);
+
+#ifdef HAVE_SIMPUSHHANDLEARRAYONTOSTACK
+    if(simPushHandleArrayOntoStack(stackHandle, values, valueCnt) == -1)
+        throw api_error("simPushHandleArrayOntoStack");
+#else
+    if(simPushInt32TableOntoStack(stackHandle, values, valueCnt) == -1)
+        throw api_error("simPushInt32TableOntoStack");
+#endif
+
+    addStackDebugDump(stackHandle);
+}
+
+void pushHandleArrayOntoStack(handle_t stackHandle, const std::vector<handle_t> &values)
+{
+    pushHandleArrayOntoStack(stackHandle, values.data(), static_cast<int>(values.size()));
 }
 
 void pushTableOntoStack(handle_t stackHandle)
@@ -1051,6 +1299,44 @@ int getStackInt64Value(handle_t stackHandle, long_t *numberValue)
     return ret;
 }
 
+int getStackFloatValue(handle_t stackHandle, float *numberValue)
+{
+    int ret = simGetStackFloatValue(stackHandle, numberValue);
+    if(ret == -1)
+        throw api_error("simGetStackFloatValue");
+
+#ifndef NDEBUG
+    if(debugStackEnabled)
+    {
+        if(ret)
+            addStackDebugLog("simGetStackFloatValue -> %f", *numberValue);
+        else
+            addStackDebugLog("simGetStackFloatValue -> not a float");
+    }
+#endif
+
+    return ret;
+}
+
+int getStackDoubleValue(handle_t stackHandle, double *numberValue)
+{
+    int ret = simGetStackDoubleValue(stackHandle, numberValue);
+    if(ret == -1)
+        throw api_error("simGetStackDoubleValue");
+
+#ifndef NDEBUG
+    if(debugStackEnabled)
+    {
+        if(ret)
+            addStackDebugLog("simGetStackDoubleValue -> %g", *numberValue);
+        else
+            addStackDebugLog("simGetStackDoubleValue -> not a double");
+    }
+#endif
+
+    return ret;
+}
+
 char * getStackStringValue(handle_t stackHandle, int *stringSize)
 {
     char *ret = simGetStackStringValue(stackHandle, stringSize);
@@ -1158,7 +1444,6 @@ int getStackUInt8Table(handle_t stackHandle, std::vector<unsigned char> *v)
     return getStackUInt8Table(stackHandle, v->data(), count);
 }
 
-
 int getStackInt32Table(handle_t stackHandle, int *array, int count)
 {
     int ret = simGetStackInt32Table(stackHandle, array, count);
@@ -1193,6 +1478,329 @@ int getStackInt64Table(handle_t stackHandle, std::vector<long_t> *v)
     int count = getStackTableInfo(stackHandle, 0);
     v->resize(count);
     return getStackInt64Table(stackHandle, v->data(), count);
+}
+
+int getStackFloatTable(handle_t stackHandle, float *array, int count)
+{
+    int ret = simGetStackFloatTable(stackHandle, array, count);
+
+    addStackDebugLog("simGetStackFloatTable count = %d -> %d", count, ret);
+
+    if(ret == -1)
+        throw api_error("simGetStackFloatTable");
+    return ret;
+}
+
+int getStackFloatTable(handle_t stackHandle, std::vector<float> *v)
+{
+    int count = getStackTableInfo(stackHandle, 0);
+    v->resize(count);
+    return getStackFloatTable(stackHandle, v->data(), count);
+}
+
+int getStackDoubleTable(handle_t stackHandle, double *array, int count)
+{
+    int ret = simGetStackDoubleTable(stackHandle, array, count);
+
+    addStackDebugLog("simGetStackDoubleTable, count = %d -> %d", count, ret);
+
+    if(ret == -1)
+        throw api_error("simGetStackDoubleTable");
+    return ret;
+}
+
+int getStackDoubleTable(handle_t stackHandle, std::vector<double> *v)
+{
+    int count = getStackTableInfo(stackHandle, 0);
+    v->resize(count);
+    return getStackDoubleTable(stackHandle, v->data(), count);
+}
+
+double * getStackVector3(handle_t stackHandle)
+{
+#ifdef HAVE_SIMGETSTACKVECTOR3
+    double *ret = simGetStackVector3(stackHandle);
+#else
+    int rows = -1, cols = -1;
+    double *ret = simGetStackMatrix(stackHandle, &rows, &cols);
+
+    if(ret && (rows != 3 || cols != 1))
+    {
+#ifndef NDEBUG
+        addStackDebugLog("simGetStackVector3 -> matrix is not a vector3");
+#endif
+        releaseBuffer(ret);
+        return nullptr;
+    }
+#endif // HAVE_SIMGETSTACKVECTOR3
+
+#ifndef NDEBUG
+    if(debugStackEnabled)
+    {
+        if(ret)
+            addStackDebugLog("simGetStackVector3 -> [%g, %g, %g]", ret[0], ret[1], ret[2]);
+        else
+            addStackDebugLog("simGetStackVector3 -> not a vector3");
+    }
+#endif
+
+    return ret;
+}
+
+int getStackVector3(handle_t stackHandle, std::array<double, 3> *v)
+{
+    double *ret = getStackVector3(stackHandle);
+    if(ret)
+    {
+        v->at(0) = ret[0];
+        v->at(1) = ret[1];
+        v->at(2) = ret[2];
+        releaseBuffer(ret);
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+double * getStackMatrix(handle_t stackHandle, int *rows, int *cols)
+{
+    double *ret = simGetStackMatrix(stackHandle, rows, cols);
+
+#ifndef NDEBUG
+    if(debugStackEnabled)
+    {
+        if(ret)
+            addStackDebugLog("simGetStackMatrix -> %d x %d", *rows, *cols);
+        else
+            addStackDebugLog("simGetStackMatrix -> not a matrix");
+    }
+#endif
+
+    return ret;
+}
+
+int getStackMatrix(handle_t stackHandle, std::vector<double> *v, int *rows, int *cols)
+{
+    double *ret = getStackMatrix(stackHandle, rows, cols);
+    if(ret)
+    {
+        v->assign(ret, ret + (*rows) * (*cols));
+        releaseBuffer(ret);
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+double * getStackQuaternion(handle_t stackHandle)
+{
+    double *ret = simGetStackQuaternion(stackHandle);
+
+#ifndef NDEBUG
+    if(debugStackEnabled)
+    {
+        if(ret)
+            addStackDebugLog("simGetStackQuaternion -> [%g, %g, %g, %g]", ret[0], ret[1], ret[2], ret[3]);
+        else
+            addStackDebugLog("simGetStackQuaternion -> not a quaternion");
+    }
+#endif
+
+    return ret;
+}
+
+int getStackQuaternion(handle_t stackHandle, std::array<double, 4> *v)
+{
+    double *ret = getStackQuaternion(stackHandle);
+    if(ret)
+    {
+        v->at(0) = ret[0];
+        v->at(1) = ret[1];
+        v->at(2) = ret[2];
+        v->at(3) = ret[3];
+        releaseBuffer(ret);
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+double * getStackPose(handle_t stackHandle)
+{
+    double *ret = simGetStackPose(stackHandle);
+
+#ifndef NDEBUG
+    if(debugStackEnabled)
+    {
+        if(ret)
+            addStackDebugLog("simGetStackPose -> [%g, %g, %g, %g, %g, %g, %g]", ret[0], ret[1], ret[2], ret[3], ret[4], ret[5], ret[6]);
+        else
+            addStackDebugLog("simGetStackPose -> not a pose");
+    }
+#endif
+
+    return ret;
+}
+
+int getStackPose(handle_t stackHandle, std::array<double, 7> *v)
+{
+    double *ret = getStackPose(stackHandle);
+    if(ret)
+    {
+        for(int i = 0; i < 7; i++)
+            v->at(i) = ret[i];
+        releaseBuffer(ret);
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+float * getStackColor(handle_t stackHandle)
+{
+    float *ret = simGetStackColor4(stackHandle);
+
+#ifndef NDEBUG
+    if(debugStackEnabled)
+    {
+        if(ret)
+            addStackDebugLog("simGetStackColor4 -> [%g, %g, %g, %g]", ret[0], ret[1], ret[2], ret[3]);
+        else
+            addStackDebugLog("simGetStackColor4 -> not a color");
+    }
+#endif
+
+    return ret;
+}
+
+int getStackColor(handle_t stackHandle, std::array<float, 3> *v)
+{
+    float *ret = getStackColor(stackHandle);
+    if(ret)
+    {
+        v->at(0) = ret[0];
+        v->at(1) = ret[1];
+        v->at(2) = ret[2];
+        releaseBuffer(ret);
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+int getStackColor(handle_t stackHandle, std::array<float, 4> *v)
+{
+    float *ret = getStackColor(stackHandle);
+    if(ret)
+    {
+        v->at(0) = ret[0];
+        v->at(1) = ret[1];
+        v->at(2) = ret[2];
+        v->at(3) = ret[3];
+        releaseBuffer(ret);
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+int getStackColor(handle_t stackHandle, std::array<double, 3> *v)
+{
+    float *ret = getStackColor(stackHandle);
+    if(ret)
+    {
+        v->at(0) = ret[0];
+        v->at(1) = ret[1];
+        v->at(2) = ret[2];
+        releaseBuffer(ret);
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+int getStackColor(handle_t stackHandle, std::array<double, 4> *v)
+{
+    float *ret = getStackColor(stackHandle);
+    if(ret)
+    {
+        v->at(0) = ret[0];
+        v->at(1) = ret[1];
+        v->at(2) = ret[2];
+        v->at(3) = ret[3];
+        releaseBuffer(ret);
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+int getStackHandleValue(handle_t stackHandle, handle_t *handleValue)
+{
+#ifdef HAVE_SIMGETSTACKHANDLEVALUE
+    int ret = simGetStackHandleValue(stackHandle, handleValue);
+    if(ret == -1)
+        throw api_error("simGetStackInt32Value");
+#else
+    int ret = simGetStackInt32Value(stackHandle, handleValue);
+    if(ret == -1)
+        throw api_error("simGetStackInt32Value");
+#endif
+
+#ifndef NDEBUG
+    if(debugStackEnabled)
+    {
+        if(ret)
+            addStackDebugLog("getStackHandleValue -> %d", *handleValue);
+        else
+            addStackDebugLog("getStackHandleValue -> not a handle");
+    }
+#endif
+
+    return ret;
+}
+
+int getStackHandleArray(handle_t stackHandle, handle_t *array, int count)
+{
+#ifdef HAVE_SIMGETSTACKHANDLEARRAY
+    int ret = simGetStackHandleArray(stackHandle, array, count);
+
+    addStackDebugLog("simGetStackHandleArray count = %d -> %d", count, ret);
+
+    if(ret == -1)
+        throw api_error("simGetStackHandleArray");
+#else
+    int ret = simGetStackInt32Table(stackHandle, array, count);
+
+    addStackDebugLog("simGetStackInt32Table count = %d -> %d", count, ret);
+
+    if(ret == -1)
+        throw api_error("simGetStackInt32Table");
+#endif
+    return ret;
+}
+
+int getStackHandleArray(handle_t stackHandle, std::vector<handle_t> *v)
+{
+    int count = getStackTableInfo(stackHandle, 0);
+    v->resize(count);
+    return getStackHandleArray(stackHandle, v->data(), count);
 }
 
 void unfoldStackTable(handle_t stackHandle)
@@ -1408,68 +2016,6 @@ bool checkExecAuthorization(const std::string &what, const std::string &args)
     return checkExecAuthorization(what.c_str(), args.c_str());
 }
 
-void pushFloatOntoStack(handle_t stackHandle, float value)
-{
-    addStackDebugLog("simPushFloatOntoStack %f", value);
-
-    if(simPushFloatOntoStack(stackHandle, value) == -1)
-        throw api_error("simPushFloatOntoStack");
-
-    addStackDebugDump(stackHandle);
-}
-
-void pushFloatTableOntoStack(handle_t stackHandle, const float *values, int valueCnt)
-{
-    addStackDebugLog("simPushFloatTableOntoStack <%d values>", valueCnt);
-
-    if(simPushFloatTableOntoStack(stackHandle, values, valueCnt) == -1)
-        throw api_error("simPushFloatTableOntoStack");
-
-    addStackDebugDump(stackHandle);
-}
-
-void pushFloatTableOntoStack(handle_t stackHandle, const std::vector<float> &values)
-{
-    pushFloatTableOntoStack(stackHandle, values.data(), values.size());
-}
-
-int getStackFloatValue(handle_t stackHandle, float *numberValue)
-{
-    int ret = simGetStackFloatValue(stackHandle, numberValue);
-    if(ret == -1)
-        throw api_error("simGetStackFloatValue");
-
-#ifndef NDEBUG
-    if(debugStackEnabled)
-    {
-        if(ret)
-            addStackDebugLog("simGetStackFloatValue -> %f", *numberValue);
-        else
-            addStackDebugLog("simGetStackFloatValue -> not a float");
-    }
-#endif
-
-    return ret;
-}
-
-int getStackFloatTable(handle_t stackHandle, float *array, int count)
-{
-    int ret = simGetStackFloatTable(stackHandle, array, count);
-
-    addStackDebugLog("simGetStackFloatTable count = %d -> %d", count, ret);
-
-    if(ret == -1)
-        throw api_error("simGetStackFloatTable");
-    return ret;
-}
-
-int getStackFloatTable(handle_t stackHandle, std::vector<float> *v)
-{
-    int count = getStackTableInfo(stackHandle, 0);
-    v->resize(count);
-    return getStackFloatTable(stackHandle, v->data(), count);
-}
-
 // float *simGetVisionSensorDepth(handle_t sensorHandle, int options, const int *pos, const int *size, int *resolution);
 
 // int simSetVisionSensorDepth(handle_t sensorHandle, int options, const float *depth);
@@ -1481,68 +2027,6 @@ int getStackFloatTable(handle_t stackHandle, std::vector<float> *v)
 // int simRuckigVel(int dofs, double baseCycleTime, int flags, const double *currentPos, const double *currentVel, const double *currentAccel, const double *maxAccel, const double *maxJerk, const bool *selection, const double *targetVel, double *reserved1, int *reserved2);
 
 // int simRuckigStep(handle_t objHandle, double cycleTime, double *newPos, double *newVel, double *newAccel, double *syncTime, double *reserved1, int *reserved2);
-
-void pushDoubleOntoStack(handle_t stackHandle, double value)
-{
-    addStackDebugLog("simPushDoubleOntoStack %g", value);
-
-    if(simPushDoubleOntoStack(stackHandle, value) == -1)
-        throw api_error("simPushDoubleOntoStack");
-
-    addStackDebugDump(stackHandle);
-}
-
-void pushDoubleTableOntoStack(handle_t stackHandle, const double *values, int valueCnt)
-{
-    addStackDebugLog("simPushDoubleTableOntoStack <%d values>", valueCnt);
-
-    if(simPushDoubleTableOntoStack(stackHandle, values, valueCnt) == -1)
-        throw api_error("simPushDoubleTableOntoStack");
-
-    addStackDebugDump(stackHandle);
-}
-
-void pushDoubleTableOntoStack(handle_t stackHandle, const std::vector<double> &values)
-{
-    pushDoubleTableOntoStack(stackHandle, values.data(), values.size());
-}
-
-int getStackDoubleValue(handle_t stackHandle, double *numberValue)
-{
-    int ret = simGetStackDoubleValue(stackHandle, numberValue);
-    if(ret == -1)
-        throw api_error("simGetStackDoubleValue");
-
-#ifndef NDEBUG
-    if(debugStackEnabled)
-    {
-        if(ret)
-            addStackDebugLog("simGetStackDoubleValue -> %g", *numberValue);
-        else
-            addStackDebugLog("simGetStackDoubleValue -> not a double");
-    }
-#endif
-
-    return ret;
-}
-
-int getStackDoubleTable(handle_t stackHandle, double *array, int count)
-{
-    int ret = simGetStackDoubleTable(stackHandle, array, count);
-
-    addStackDebugLog("simGetStackDoubleTable, count = %d -> %d", count, ret);
-
-    if(ret == -1)
-        throw api_error("simGetStackDoubleTable");
-    return ret;
-}
-
-int getStackDoubleTable(handle_t stackHandle, std::vector<double> *v)
-{
-    int count = getStackTableInfo(stackHandle, 0);
-    v->resize(count);
-    return getStackDoubleTable(stackHandle, v->data(), count);
-}
 
 // int simExtLaunchUIThread(const char *applicationName, int options, const char *sceneOrModelOrUiToLoad, const char *applicationDir_);
 
