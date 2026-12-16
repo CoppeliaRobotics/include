@@ -5710,6 +5710,7 @@ note: the generated see-also section contains the <see-also> items, but also the
                 <function-ref name="app:handleAddOns" />
                 <function-ref name="scene:handleCustomizationScripts" />
                 <function-ref name="scene:handleSimulationScripts" />
+                <function-ref name="app:getStatusMessages" />
                 <property-ref name="app.luaSandbox" />
                 <property-ref name="app.sandbox2" />
             </see-also>
@@ -5746,7 +5747,37 @@ note: the generated see-also section contains the <see-also> items, but also the
                 <function-ref name="app:handleSandboxes" />
                 <function-ref name="scene:handleCustomizationScripts" />
                 <function-ref name="scene:handleSimulationScripts" />
+                <function-ref name="app:getStatusMessages" />
                 <property-ref name="app.addOns" />
+            </see-also>
+        </method>
+        <method name="getStatusMessages" lang="python,lua" var="METHOD_getStatusMessages">
+            <short-description>Retrieves statusbar messages</short-description>
+            <description>
+                Retrieves messages displayed in the statusbar (also in headless mode). This includes error, warning and information messages
+            </description>
+            <params>
+                <param name="options" type="map" default="{}">
+                    <description>
+                        Optional map:
+                        <ul>
+                            <li>sinceTime (float, defaults to 0.0): only messages generated after that time are retrieved (or all when 0.0)</li>
+                            <li>script (handle, defaults to -1): only messages generated from that script are retrieved (or all when -1)</li>
+                            <li>verbosity (string, defaults to "all"): the verbosity threshold. Allowed values are "all", "warnings" and "errors"</li>
+                        </ul>
+                    </description>
+                </param>
+            </params>
+            <support start="2" start-deprecated="0" end="0" />
+            <categories>
+                <category name="scriptRelated" />
+                <category name="script" />
+                <category name="messaging" />
+            </categories>
+            <see-also>
+                <function-ref name="app:logInfo" />
+                <function-ref name="app:logWarn" />
+                <function-ref name="app:logError" />
             </see-also>
         </method>
         <method name="loadImage" lang="python,lua" var="METHOD_loadImage">
@@ -7293,6 +7324,7 @@ note: the generated see-also section contains the <see-also> items, but also the
                 <function-ref name="script:callMethod" />
                 <function-ref name="script:getFunctions" />
                 <function-ref name="script:executeString" />
+                <function-ref name="app:getStatusMessages" />
             </see-also>
         </method>
         <method name="callMethod" lang="python,lua" var="METHOD_callMethod">
@@ -7336,6 +7368,7 @@ note: the generated see-also section contains the <see-also> items, but also the
             <see-also>
                 <function-ref name="script:callFunction" />
                 <function-ref name="script:executeString" />
+                <function-ref name="app:getStatusMessages" />
             </see-also>
         </method>
         <method name="getFunctions" lang="python,lua" var="METHOD_getFunctions">
@@ -7405,6 +7438,7 @@ note: the generated see-also section contains the <see-also> items, but also the
                 <function-ref name="script:callFunction" />
                 <function-ref name="script:callMethod" />
                 <function-ref name="script:getFunctions" />
+                <function-ref name="app:getStatusMessages" />
             </see-also>
         </method>
         <method name="getStackTraceback" lang="lua" var="METHOD_getStackTraceback">
@@ -7427,6 +7461,9 @@ note: the generated see-also section contains the <see-also> items, but also the
                 <category name="scriptObject" />
                 <category name="scriptRelated" />
             </categories>
+            <see-also>
+                <function-ref name="app:getStatusMessages" />
+            </see-also>
         </method>
         <method name="reset" lang="lua" var="METHOD_reset">
             <short-description>Resets/ends the script</short-description>
