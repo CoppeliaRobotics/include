@@ -298,11 +298,13 @@ SIM_API_SYMBOL(ptrSimPushNullOntoStack) SIM_API_SYMBOL(simPushNullOntoStack) = n
 SIM_API_SYMBOL(ptrSimPushBoolOntoStack) SIM_API_SYMBOL(simPushBoolOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushInt32OntoStack) SIM_API_SYMBOL(simPushInt32OntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushInt64OntoStack) SIM_API_SYMBOL(simPushInt64OntoStack) = nullptr;
+SIM_API_SYMBOL(ptrSimPushHandleOntoStack) SIM_API_SYMBOL(simPushHandleOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushFloatOntoStack) SIM_API_SYMBOL(simPushFloatOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushDoubleOntoStack) SIM_API_SYMBOL(simPushDoubleOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushTextOntoStack) SIM_API_SYMBOL(simPushTextOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushStringOntoStack) SIM_API_SYMBOL(simPushStringOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushBufferOntoStack) SIM_API_SYMBOL(simPushBufferOntoStack) = nullptr;
+SIM_API_SYMBOL(ptrSimPushVector3OntoStack) SIM_API_SYMBOL(simPushVector3OntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushMatrixOntoStack) SIM_API_SYMBOL(simPushMatrixOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushQuaternionOntoStack) SIM_API_SYMBOL(simPushQuaternionOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushPoseOntoStack) SIM_API_SYMBOL(simPushPoseOntoStack) = nullptr;
@@ -310,6 +312,7 @@ SIM_API_SYMBOL(ptrSimPushColor4OntoStack) SIM_API_SYMBOL(simPushColor4OntoStack)
 SIM_API_SYMBOL(ptrSimPushUInt8TableOntoStack) SIM_API_SYMBOL(simPushUInt8TableOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushInt32TableOntoStack) SIM_API_SYMBOL(simPushInt32TableOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushInt64TableOntoStack) SIM_API_SYMBOL(simPushInt64TableOntoStack) = nullptr;
+SIM_API_SYMBOL(ptrSimPushHandleTableOntoStack) SIM_API_SYMBOL(simPushHandleTableOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushFloatTableOntoStack) SIM_API_SYMBOL(simPushFloatTableOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushDoubleTableOntoStack) SIM_API_SYMBOL(simPushDoubleTableOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushTableOntoStack) SIM_API_SYMBOL(simPushTableOntoStack) = nullptr;
@@ -322,9 +325,11 @@ SIM_API_SYMBOL(ptrSimGetStackStringType) SIM_API_SYMBOL(simGetStackStringType) =
 SIM_API_SYMBOL(ptrSimGetStackBoolValue) SIM_API_SYMBOL(simGetStackBoolValue) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackInt32Value) SIM_API_SYMBOL(simGetStackInt32Value) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackInt64Value) SIM_API_SYMBOL(simGetStackInt64Value) = nullptr;
+SIM_API_SYMBOL(ptrSimGetStackHandleValue) SIM_API_SYMBOL(simGetStackHandleValue) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackFloatValue) SIM_API_SYMBOL(simGetStackFloatValue) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackDoubleValue) SIM_API_SYMBOL(simGetStackDoubleValue) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackStringValue) SIM_API_SYMBOL(simGetStackStringValue) = nullptr;
+SIM_API_SYMBOL(ptrSimGetStackVector3) SIM_API_SYMBOL(simGetStackVector3) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackMatrix) SIM_API_SYMBOL(simGetStackMatrix) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackQuaternion) SIM_API_SYMBOL(simGetStackQuaternion) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackPose) SIM_API_SYMBOL(simGetStackPose) = nullptr;
@@ -333,6 +338,7 @@ SIM_API_SYMBOL(ptrSimGetStackTableInfo) SIM_API_SYMBOL(simGetStackTableInfo) = n
 SIM_API_SYMBOL(ptrSimGetStackUInt8Table) SIM_API_SYMBOL(simGetStackUInt8Table) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackInt32Table) SIM_API_SYMBOL(simGetStackInt32Table) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackInt64Table) SIM_API_SYMBOL(simGetStackInt64Table) = nullptr;
+SIM_API_SYMBOL(ptrSimGetStackHandleTable) SIM_API_SYMBOL(simGetStackHandleTable) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackFloatTable) SIM_API_SYMBOL(simGetStackFloatTable) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackDoubleTable) SIM_API_SYMBOL(simGetStackDoubleTable) = nullptr;
 SIM_API_SYMBOL(ptrSimUnfoldStackTable) SIM_API_SYMBOL(simUnfoldStackTable) = nullptr;
@@ -684,11 +690,13 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     SIM_API_SYMBOL(simPushBoolOntoStack) = (SIM_API_SYMBOL(ptrSimPushBoolOntoStack))(_getProcAddress(lib,"simPushBoolOntoStack",false, LH));
     SIM_API_SYMBOL(simPushInt32OntoStack) = (SIM_API_SYMBOL(ptrSimPushInt32OntoStack))(_getProcAddress(lib,"simPushInt32OntoStack",false, LH));
     SIM_API_SYMBOL(simPushInt64OntoStack) = (SIM_API_SYMBOL(ptrSimPushInt64OntoStack))(_getProcAddress(lib,"simPushInt64OntoStack",false, LH));
+    SIM_API_SYMBOL(simPushHandleOntoStack) = (SIM_API_SYMBOL(ptrSimPushHandleOntoStack))(_getProcAddress(lib,"simPushHandleOntoStack",false, LH));
     SIM_API_SYMBOL(simPushFloatOntoStack) = (SIM_API_SYMBOL(ptrSimPushFloatOntoStack))(_getProcAddress(lib,"simPushFloatOntoStack",false, LH));
     SIM_API_SYMBOL(simPushDoubleOntoStack) = (SIM_API_SYMBOL(ptrSimPushDoubleOntoStack))(_getProcAddress(lib,"simPushDoubleOntoStack",false, LH));
     SIM_API_SYMBOL(simPushTextOntoStack) = (SIM_API_SYMBOL(ptrSimPushTextOntoStack))(_getProcAddress(lib,"simPushTextOntoStack",false, LH));
     SIM_API_SYMBOL(simPushStringOntoStack) = (SIM_API_SYMBOL(ptrSimPushStringOntoStack))(_getProcAddress(lib,"simPushStringOntoStack",false, LH));
     SIM_API_SYMBOL(simPushBufferOntoStack) = (SIM_API_SYMBOL(ptrSimPushBufferOntoStack))(_getProcAddress(lib,"simPushBufferOntoStack",false, LH));
+    SIM_API_SYMBOL(simPushVector3OntoStack) = (SIM_API_SYMBOL(ptrSimPushVector3OntoStack))(_getProcAddress(lib,"simPushVector3OntoStack",false, LH));
     SIM_API_SYMBOL(simPushMatrixOntoStack) = (SIM_API_SYMBOL(ptrSimPushMatrixOntoStack))(_getProcAddress(lib,"simPushMatrixOntoStack",false, LH));
     SIM_API_SYMBOL(simPushQuaternionOntoStack) = (SIM_API_SYMBOL(ptrSimPushQuaternionOntoStack))(_getProcAddress(lib,"simPushQuaternionOntoStack",false, LH));
     SIM_API_SYMBOL(simPushPoseOntoStack) = (SIM_API_SYMBOL(ptrSimPushPoseOntoStack))(_getProcAddress(lib,"simPushPoseOntoStack",false, LH));
@@ -696,6 +704,7 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     SIM_API_SYMBOL(simPushUInt8TableOntoStack) = (SIM_API_SYMBOL(ptrSimPushUInt8TableOntoStack))(_getProcAddress(lib,"simPushUInt8TableOntoStack",false, LH));
     SIM_API_SYMBOL(simPushInt32TableOntoStack) = (SIM_API_SYMBOL(ptrSimPushInt32TableOntoStack))(_getProcAddress(lib,"simPushInt32TableOntoStack",false, LH));
     SIM_API_SYMBOL(simPushInt64TableOntoStack) = (SIM_API_SYMBOL(ptrSimPushInt64TableOntoStack))(_getProcAddress(lib,"simPushInt64TableOntoStack",false, LH));
+    SIM_API_SYMBOL(simPushHandleTableOntoStack) = (SIM_API_SYMBOL(ptrSimPushHandleTableOntoStack))(_getProcAddress(lib,"simPushHandleTableOntoStack",false, LH));
     SIM_API_SYMBOL(simPushFloatTableOntoStack) = (SIM_API_SYMBOL(ptrSimPushFloatTableOntoStack))(_getProcAddress(lib,"simPushFloatTableOntoStack",false, LH));
     SIM_API_SYMBOL(simPushDoubleTableOntoStack) = (SIM_API_SYMBOL(ptrSimPushDoubleTableOntoStack))(_getProcAddress(lib,"simPushDoubleTableOntoStack",false, LH));
     SIM_API_SYMBOL(simPushTableOntoStack) = (SIM_API_SYMBOL(ptrSimPushTableOntoStack))(_getProcAddress(lib,"simPushTableOntoStack",false, LH));
@@ -708,9 +717,11 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     SIM_API_SYMBOL(simGetStackBoolValue) = (SIM_API_SYMBOL(ptrSimGetStackBoolValue))(_getProcAddress(lib,"simGetStackBoolValue",false, LH));
     SIM_API_SYMBOL(simGetStackInt32Value) = (SIM_API_SYMBOL(ptrSimGetStackInt32Value))(_getProcAddress(lib,"simGetStackInt32Value",false, LH));
     SIM_API_SYMBOL(simGetStackInt64Value) = (SIM_API_SYMBOL(ptrSimGetStackInt64Value))(_getProcAddress(lib,"simGetStackInt64Value",false, LH));
+    SIM_API_SYMBOL(simGetStackHandleValue) = (SIM_API_SYMBOL(ptrSimGetStackHandleValue))(_getProcAddress(lib,"simGetStackHandleValue",false, LH));
     SIM_API_SYMBOL(simGetStackFloatValue) = (SIM_API_SYMBOL(ptrSimGetStackFloatValue))(_getProcAddress(lib,"simGetStackFloatValue",false, LH));
     SIM_API_SYMBOL(simGetStackDoubleValue) = (SIM_API_SYMBOL(ptrSimGetStackDoubleValue))(_getProcAddress(lib,"simGetStackDoubleValue",false, LH));
     SIM_API_SYMBOL(simGetStackStringValue) = (SIM_API_SYMBOL(ptrSimGetStackStringValue))(_getProcAddress(lib,"simGetStackStringValue",false, LH));
+    SIM_API_SYMBOL(simGetStackVector3) = (SIM_API_SYMBOL(ptrSimGetStackVector3))(_getProcAddress(lib,"simGetStackVector3",false, LH));
     SIM_API_SYMBOL(simGetStackMatrix) = (SIM_API_SYMBOL(ptrSimGetStackMatrix))(_getProcAddress(lib,"simGetStackMatrix",false, LH));
     SIM_API_SYMBOL(simGetStackQuaternion) = (SIM_API_SYMBOL(ptrSimGetStackQuaternion))(_getProcAddress(lib,"simGetStackQuaternion",false, LH));
     SIM_API_SYMBOL(simGetStackPose) = (SIM_API_SYMBOL(ptrSimGetStackPose))(_getProcAddress(lib,"simGetStackPose",false, LH));
@@ -719,6 +730,7 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     SIM_API_SYMBOL(simGetStackUInt8Table) = (SIM_API_SYMBOL(ptrSimGetStackUInt8Table))(_getProcAddress(lib,"simGetStackUInt8Table",false, LH));
     SIM_API_SYMBOL(simGetStackInt32Table) = (SIM_API_SYMBOL(ptrSimGetStackInt32Table))(_getProcAddress(lib,"simGetStackInt32Table",false, LH));
     SIM_API_SYMBOL(simGetStackInt64Table) = (SIM_API_SYMBOL(ptrSimGetStackInt64Table))(_getProcAddress(lib,"simGetStackInt64Table",false, LH));
+    SIM_API_SYMBOL(simGetStackHandleTable) = (SIM_API_SYMBOL(ptrSimGetStackHandleTable))(_getProcAddress(lib,"simGetStackHandleTable",false, LH));
     SIM_API_SYMBOL(simGetStackFloatTable) = (SIM_API_SYMBOL(ptrSimGetStackFloatTable))(_getProcAddress(lib,"simGetStackFloatTable",false, LH));
     SIM_API_SYMBOL(simGetStackDoubleTable) = (SIM_API_SYMBOL(ptrSimGetStackDoubleTable))(_getProcAddress(lib,"simGetStackDoubleTable",false, LH));
     SIM_API_SYMBOL(simUnfoldStackTable) = (SIM_API_SYMBOL(ptrSimUnfoldStackTable))(_getProcAddress(lib,"simUnfoldStackTable",false, LH));
@@ -2273,6 +2285,11 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
         printf("%s simPushInt64OntoStack\n",couldNotFind);
         return 0;
     }
+    if (SIM_API_SYMBOL(simPushHandleOntoStack) == nullptr)
+    {
+        printf("%s simPushHandleOntoStack\n",couldNotFind);
+        return 0;
+    }
     if (SIM_API_SYMBOL(simPushFloatOntoStack) == nullptr)
     {
         printf("%s simPushFloatOntoStack\n",couldNotFind);
@@ -2296,6 +2313,11 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     if (SIM_API_SYMBOL(simPushBufferOntoStack) == nullptr)
     {
         printf("%s simPushBufferOntoStack\n",couldNotFind);
+        return 0;
+    }
+    if (SIM_API_SYMBOL(simPushVector3OntoStack) == nullptr)
+    {
+        printf("%s simPushVector3OntoStack\n",couldNotFind);
         return 0;
     }
     if (SIM_API_SYMBOL(simPushMatrixOntoStack) == nullptr)
@@ -2331,6 +2353,11 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     if (SIM_API_SYMBOL(simPushInt64TableOntoStack) == nullptr)
     {
         printf("%s simPushInt64TableOntoStack\n",couldNotFind);
+        return 0;
+    }
+    if (SIM_API_SYMBOL(simPushHandleTableOntoStack) == nullptr)
+    {
+        printf("%s simPushHandleTableOntoStack\n",couldNotFind);
         return 0;
     }
     if (SIM_API_SYMBOL(simPushFloatTableOntoStack) == nullptr)
@@ -2393,6 +2420,11 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
         printf("%s simGetStackInt64Value\n",couldNotFind);
         return 0;
     }
+    if (SIM_API_SYMBOL(simGetStackHandleValue) == nullptr)
+    {
+        printf("%s simGetStackHandleValue\n",couldNotFind);
+        return 0;
+    }
     if (SIM_API_SYMBOL(simGetStackFloatValue) == nullptr)
     {
         printf("%s simGetStackFloatValue\n",couldNotFind);
@@ -2406,6 +2438,11 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     if (SIM_API_SYMBOL(simGetStackStringValue) == nullptr)
     {
         printf("%s simGetStackStringValue\n",couldNotFind);
+        return 0;
+    }
+    if (SIM_API_SYMBOL(simGetStackVector3) == nullptr)
+    {
+        printf("%s simGetStackVector3\n",couldNotFind);
         return 0;
     }
     if (SIM_API_SYMBOL(simGetStackMatrix) == nullptr)
@@ -2446,6 +2483,11 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     if (SIM_API_SYMBOL(simGetStackInt64Table) == nullptr)
     {
         printf("%s simGetStackInt64Table\n",couldNotFind);
+        return 0;
+    }
+    if (SIM_API_SYMBOL(simGetStackHandleTable) == nullptr)
+    {
+        printf("%s simGetStackHandleTable\n",couldNotFind);
         return 0;
     }
     if (SIM_API_SYMBOL(simGetStackFloatTable) == nullptr)
