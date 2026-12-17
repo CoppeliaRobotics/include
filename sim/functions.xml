@@ -2370,7 +2370,7 @@ note: the generated see-also section contains the <see-also> items, but also the
 
 
 
-    <function name="simGetStackVector3" lang="c">
+    <function name="simGetStackVector3Value" lang="c">
         <description>
             Tries to retrieve the value at the top of the stack, if that value is a matrix with dimensions 3x1
         </description>
@@ -2389,7 +2389,7 @@ note: the generated see-also section contains the <see-also> items, but also the
         <returns>
             <param name="return" type="int">
                 <description>
-                    -1 in case of an error, 0 if the value is not a number, 1 otherwise.
+                    -1 in case of an error, 0 if the value is not a vector3, 1 otherwise.
                 </description>
             </param>
         </returns>
@@ -2400,7 +2400,7 @@ note: the generated see-also section contains the <see-also> items, but also the
 
 
 
-    <function name="simGetStackMatrix" lang="c">
+    <function name="simGetStackMatrixValue" lang="c">
         <description>
             Tries to retrieve the value at the top of the stack, if that value is a matrix
         </description>
@@ -2408,6 +2408,11 @@ note: the generated see-also section contains the <see-also> items, but also the
             <param name="stackHandle" type="int">
                 <description>
                     a stack handle obtained with simCreateStack
+                </description>
+            </param>
+            <param name="value" type="double**">
+                <description>
+                    a pointer to a location receiving the data. The user is in charge of releasing the returned buffer with simReleaseBuffer
                 </description>
             </param>
             <param name="rows" type="int*">
@@ -2422,26 +2427,9 @@ note: the generated see-also section contains the <see-also> items, but also the
             </param>
         </params>
         <returns>
-            <param name="return" type="double*">
+            <param name="return" type="int">
                 <description>
-                    in case of an error, the return value is null and
-                    <em>
-                        rows
-                    </em>
-                    /
-                    <em>
-                        cols
-                    </em>
-                    are set to -1. If the stack item is not a matrix, the return value is null and
-                    <em>
-                        rows
-                    </em>
-                    /
-                    <em>
-                        cols
-                    </em>
-                    are set to 0. The user is in charge of releasing the returned buffer with
-                    simReleaseBuffer
+                    -1 in case of an error, 0 if the value is not a matrix, 1 otherwise.
                 </description>
             </param>
         </returns>
@@ -2455,7 +2443,7 @@ note: the generated see-also section contains the <see-also> items, but also the
 
 
 
-    <function name="simGetStackQuaternion" lang="c">
+    <function name="simGetStackQuaternionValue" lang="c">
         <description>
             Tries to retrieve the value at the top of the stack, if that value is a quaternion
         </description>
@@ -2465,12 +2453,16 @@ note: the generated see-also section contains the <see-also> items, but also the
                     a stack handle obtained with simCreateStack
                 </description>
             </param>
+            <param name="value" type="double[4]">
+                <description>
+                    a pointer to a location receiving the data
+                </description>
+            </param>
         </params>
         <returns>
-            <param name="return" type="double*">
+            <param name="return" type="int">
                 <description>
-                    if the stack item is not a quaternion, the return value is null. The user is in charge of releasing the returned buffer with
-                    simReleaseBuffer
+                    -1 in case of an error, 0 if the value is not a quaternion, 1 otherwise.
                 </description>
             </param>
         </returns>
@@ -2478,13 +2470,12 @@ note: the generated see-also section contains the <see-also> items, but also the
             <category name="c_stack" />
         </categories>
         <see-also>
-            <function-ref name="simReleaseBuffer" />
         </see-also>
     </function>
 
 
 
-    <function name="simGetStackPose" lang="c">
+    <function name="simGetStackPoseValue" lang="c">
         <description>
             Tries to retrieve the value at the top of the stack, if that value is a pose
         </description>
@@ -2494,12 +2485,16 @@ note: the generated see-also section contains the <see-also> items, but also the
                     a stack handle obtained with simCreateStack
                 </description>
             </param>
+            <param name="value" type="double[7]">
+                <description>
+                    a pointer to a location receiving the data
+                </description>
+            </param>
         </params>
         <returns>
-            <param name="return" type="double*">
+            <param name="return" type="int">
                 <description>
-                    if the stack item is not a pose, the return value is null. The user is in charge of releasing the returned buffer with
-                    simReleaseBuffer
+                    -1 in case of an error, 0 if the value is not a pose, 1 otherwise.
                 </description>
             </param>
         </returns>
@@ -2507,13 +2502,12 @@ note: the generated see-also section contains the <see-also> items, but also the
             <category name="c_stack" />
         </categories>
         <see-also>
-            <function-ref name="simReleaseBuffer" />
         </see-also>
     </function>
 
 
 
-    <function name="simGetStackColor4" lang="c">
+    <function name="simGetStackColor4Value" lang="c">
         <description>
             Tries to retrieve the value at the top of the stack, if that value is a color
         </description>
@@ -2523,12 +2517,16 @@ note: the generated see-also section contains the <see-also> items, but also the
                     a stack handle obtained with simCreateStack
                 </description>
             </param>
+            <param name="value" type="float[4]">
+                <description>
+                    a pointer to a location receiving the data (RGBA)
+                </description>
+            </param>
         </params>
         <returns>
-            <param name="return" type="float*">
+            <param name="return" type="int">
                 <description>
-                    the RGBA color. If the stack item is not a color, the return value is null. The user is in charge of releasing the returned buffer with
-                    simReleaseBuffer
+                    -1 in case of an error, 0 if the value is not a color4, 1 otherwise.
                 </description>
             </param>
         </returns>
@@ -2536,7 +2534,6 @@ note: the generated see-also section contains the <see-also> items, but also the
             <category name="c_stack" />
         </categories>
         <see-also>
-            <function-ref name="simReleaseBuffer" />
         </see-also>
     </function>
 
