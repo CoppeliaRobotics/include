@@ -2127,6 +2127,46 @@ note: the generated see-also section contains the <see-also> items, but also the
 
 
 
+    <function name="simGetStackHandleTable" lang="c">
+        <description>
+            Retrieves a handle array from an array-type table at the top of the stack.
+        </description>
+        <params>
+            <param name="stackHandle" type="int">
+                <description>
+                    a stack handle obtained with simCreateStack
+                </description>
+            </param>
+            <param name="array" type="long long int*">
+                <description>
+                    a pointer to a location receiving the integer values. Use
+                    <a href="simGetStackTableInfo_cpp.htm"> simGetStackTableInfo </a>
+                    to determine the number of values the table contains.
+                </description>
+            </param>
+            <param name="count" type="int">
+                <description>
+                    the size of the array. If the array is bigger than the table, it will be padded with 0.
+                </description>
+            </param>
+        </params>
+        <returns>
+            <param name="return" type="int">
+                <description>
+                    -1 in case of an error, 0 if item is not an array or does not contain only handles, 1 otherwise.
+                </description>
+            </param>
+        </returns>
+        <categories>
+            <category name="c_stack" />
+        </categories>
+        <see-also>
+            <function-ref name="simGetStackTableInfo" />
+        </see-also>
+    </function>
+
+
+
     <function name="simGetStackInt64Value" lang="c">
         <description>
             Tries to retrieve the value at the top of the stack, if that value is a number
@@ -2140,6 +2180,38 @@ note: the generated see-also section contains the <see-also> items, but also the
             <param name="numberValue" type="long long int*">
                 <description>
                     a pointer to a location receiving the int64 value.
+                </description>
+            </param>
+        </params>
+        <returns>
+            <param name="return" type="int">
+                <description>
+                    -1 in case of an error, 0 if the value is not a number, 1 otherwise.
+                </description>
+            </param>
+        </returns>
+        <categories>
+            <category name="c_stack" />
+        </categories>
+        <see-also>
+        </see-also>
+    </function>
+
+
+
+    <function name="simGetStackHandleValue" lang="c">
+        <description>
+            Tries to retrieve the value at the top of the stack, if that value is a handle
+        </description>
+        <params>
+            <param name="stackHandle" type="int">
+                <description>
+                    a stack handle obtained with simCreateStack
+                </description>
+            </param>
+            <param name="numberValue" type="long long int*">
+                <description>
+                    a pointer to a location receiving the handle value.
                 </description>
             </param>
         </params>
@@ -2294,6 +2366,36 @@ note: the generated see-also section contains the <see-also> items, but also the
         <see-also>
             <function-ref name="simReleaseBuffer" />
         </see-also>
+    </function>
+
+
+
+    <function name="simGetStackVector3" lang="c">
+        <description>
+            Tries to retrieve the value at the top of the stack, if that value is a matrix with dimensions 3x1
+        </description>
+        <params>
+            <param name="stackHandle" type="int">
+                <description>
+                    a stack handle obtained with simCreateStack
+                </description>
+            </param>
+            <param name="value" type="double[3]">
+                <description>
+                    a pointer to a location receiving the data
+                </description>
+            </param>
+        </params>
+        <returns>
+            <param name="return" type="int">
+                <description>
+                    -1 in case of an error, 0 if the value is not a number, 1 otherwise.
+                </description>
+            </param>
+        </returns>
+        <categories>
+            <category name="c_stack" />
+        </categories>
     </function>
 
 
@@ -2881,9 +2983,80 @@ note: the generated see-also section contains the <see-also> items, but also the
 
 
 
+    <function name="simPushHandleOntoStack" lang="c">
+        <description>
+            Pushes a handle value onto the stack. The value will then be located at the
+            top of the stack
+        </description>
+        <params>
+            <param name="stackHandle" type="int">
+                <description>
+                    stack handle obtained with simCreateStack
+                </description>
+            </param>
+            <param name="value" type="long long int">
+                <description>
+                    value to push.
+                </description>
+            </param>
+        </params>
+        <returns>
+            <param name="return" type="int">
+                <description>
+                    -1 in case of an error.
+                </description>
+            </param>
+        </returns>
+        <categories>
+            <category name="c_stack" />
+        </categories>
+        <see-also>
+        </see-also>
+    </function>
+
+
+
     <function name="simPushInt64TableOntoStack" lang="c">
         <description>
             Pushes an int64 array onto the stack, as a table filled with Lua numbers. The table will
+            then be located at the top of the stack
+        </description>
+        <params>
+            <param name="stackHandle" type="int">
+                <description>
+                    stack handle obtained with simCreateStack
+                </description>
+            </param>
+            <param name="values" type="const long long int*">
+                <description>
+                    int64 array.
+                </description>
+            </param>
+            <param name="valueCnt" type="int">
+                <description>
+                    size of the array.
+                </description>
+            </param>
+        </params>
+        <returns>
+            <param name="return" type="int">
+                <description>
+                    -1 in case of an error.
+                </description>
+            </param>
+        </returns>
+        <categories>
+            <category name="c_stack" />
+        </categories>
+        <see-also>
+        </see-also>
+    </function>
+
+
+
+    <function name="simPushHandleTableOntoStack" lang="c">
+        <description>
+            Pushes a handle array onto the stack. The table will
             then be located at the top of the stack
         </description>
         <params>
@@ -3053,6 +3226,38 @@ note: the generated see-also section contains the <see-also> items, but also the
         <see-also>
             <function-ref name="simPushTextOntoStack" />
             <function-ref name="simPushBufferOntoStack" />
+        </see-also>
+    </function>
+
+
+
+    <function name="simPushVector3OntoStack" lang="c">
+        <description>
+            Pushes a vector3 onto the stack  (as a matrix). The matrix will then be located at the top of the stack
+        </description>
+        <params>
+            <param name="stackHandle" type="int">
+                <description>
+                    stack handle obtained with simCreateStack
+                </description>
+            </param>
+            <param name="vector" type="double[3]">
+                <description>
+                    the matrix in row-major order
+                </description>
+            </param>
+        </params>
+        <returns>
+            <param name="return" type="int">
+                <description>
+                    -1 in case of an error.
+                </description>
+            </param>
+        </returns>
+        <categories>
+            <category name="c_stack" />
+        </categories>
+        <see-also>
         </see-also>
     </function>
 
