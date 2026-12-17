@@ -403,10 +403,10 @@ namespace sim
     void pushColorOntoStack(handle_t stackHandle, const std::array<double, 3> values);
     void pushColorOntoStack(handle_t stackHandle, const std::array<double, 4> values);
 
-    void pushHandleOntoStack(handle_t stackHandle, handle_t handleValue);
+    void pushHandleOntoStack(handle_t stackHandle, handleproperty_t handleValue);
 
-    void pushHandleArrayOntoStack(handle_t stackHandle, const handle_t *values, int valueCnt);
-    void pushHandleArrayOntoStack(handle_t stackHandle, const std::vector<handle_t> &values);
+    void pushHandleTableOntoStack(handle_t stackHandle, const handleproperty_t *values, int valueCnt);
+    void pushHandleTableOntoStack(handle_t stackHandle, const std::vector<handleproperty_t> &values);
 
     void pushTableOntoStack(handle_t stackHandle);
 
@@ -444,6 +444,7 @@ namespace sim
     int getStackInt32Table(handle_t stackHandle, std::vector<int> *v);
 
     int getStackInt64Table(handle_t stackHandle, long_t *array, int count);
+    int getStackInt64Table(handle_t stackHandle, std::vector<long_t> *v);
 
     int getStackFloatTable(handle_t stackHandle, float *array, int count);
     int getStackFloatTable(handle_t stackHandle, std::vector<float> *v);
@@ -451,28 +452,21 @@ namespace sim
     int getStackDoubleTable(handle_t stackHandle, double *array, int count);
     int getStackDoubleTable(handle_t stackHandle, std::vector<double> *v);
 
-    double * getStackVector3(handle_t stackHandle);
-    int getStackVector3(handle_t stackHandle, std::array<double, 3> *v);
+    int getStackVector3Value(handle_t stackHandle, std::array<double, 3> *v);
 
-    double * getStackMatrix(handle_t stackHandle, int *rows, int *cols);
-    int getStackMatrix(handle_t stackHandle, std::vector<double> *v, int *rows, int *cols);
+    int getStackMatrixValue(handle_t stackHandle, std::vector<double> *v, int *rows, int *cols);
 
-    double * getStackQuaternion(handle_t stackHandle);
-    int getStackQuaternion(handle_t stackHandle, std::array<double, 4> *v);
+    int getStackQuaternionValue(handle_t stackHandle, std::array<double, 4> *v);
 
-    double * getStackPose(handle_t stackHandle);
-    int getStackPose(handle_t stackHandle, std::array<double, 7> *v);
+    int getStackPoseValue(handle_t stackHandle, std::array<double, 7> *v);
 
-    float * getStackColor(handle_t stackHandle);
-    int getStackColor(handle_t stackHandle, std::array<float, 3> *v);
-    int getStackColor(handle_t stackHandle, std::array<float, 4> *v);
-    int getStackColor(handle_t stackHandle, std::array<double, 3> *v);
-    int getStackColor(handle_t stackHandle, std::array<double, 4> *v);
+    int getStackColorValue(handle_t stackHandle, std::array<float, 4> *v);
+    int getStackColorValue(handle_t stackHandle, std::array<double, 4> *v);
 
-    int getStackHandleValue(handle_t stackHandle, handle_t *numberValue);
+    int getStackHandleValue(handle_t stackHandle, handleproperty_t *numberValue);
 
-    int getStackHandleArray(handle_t stackHandle, handle_t *array, int count);
-    int getStackHandleArray(handle_t stackHandle, std::vector<handle_t> *v);
+    int getStackHandleTable(handle_t stackHandle, handleproperty_t *array, int count);
+    int getStackHandleTable(handle_t stackHandle, std::vector<handleproperty_t> *v);
 
     void unfoldStackTable(handle_t stackHandle);
 

@@ -180,7 +180,7 @@ static void readFromStack(TypeTag_long, sim::handle_t stackHandle, sim::long_t *
 static void readFromStack(TypeTag_handle, sim::handle_t stackHandle, sim::handleproperty_t *value, const ReadOptions &rdopt = {})
 {
     sim::handleproperty_t v;
-    if(sim::getStackInt64Value(stackHandle, &v) == 1)
+    if(sim::getStackHandleValue(stackHandle, &v) == 1)
     {
         *value = v;
         sim::popStackItem(stackHandle, 1);
@@ -353,6 +353,18 @@ void readFromStack(TypeTag_table<TypeTag_int> t, sim::handle_t stackHandle, std:
     readFromStack(t, stackHandle, vec, sim::getStackInt32Table, rdopt);
 }
 
+template<>
+void readFromStack(TypeTag_table<TypeTag_long> t, sim::handle_t stackHandle, std::vector<sim::long_t> *vec, const ReadOptions &rdopt)
+{
+    readFromStack(t, stackHandle, vec, sim::getStackInt64Table, rdopt);
+}
+
+template<>
+void readFromStack(TypeTag_table<TypeTag_handle> t, sim::handle_t stackHandle, std::vector<sim::handleproperty_t> *vec, const ReadOptions &rdopt)
+{
+    readFromStack(t, stackHandle, vec, sim::getStackHandleTable, rdopt);
+}
+
 template<typename ItemTypeTag, typename T>
 static void readFromStack(TypeTag_grid<ItemTypeTag>, sim::handle_t stackHandle, Grid<T> *grid, const ReadOptions &rdopt = {})
 {
@@ -423,7 +435,7 @@ static void readFromStack(TypeTag_grid<ItemTypeTag>, sim::handle_t stackHandle, 
 
 static void readFromStack(TypeTag_vector3, sim::handle_t stackHandle, std::array<double, 3> *vec, const ReadOptions &rdopt = {})
 {
-    if(sim::getStackVector3(stackHandle, vec) == 1)
+    if(sim::getStackVector3Value(stackHandle, vec) == 1)
     {
         sim::popStackItem(stackHandle, 1);
     }
@@ -438,7 +450,7 @@ static void readFromStack(TypeTag_vector3, sim::handle_t stackHandle, std::array
 static void readFromStack(TypeTag_vector3, sim::handle_t stackHandle, Eigen::Vector3d *vec, const ReadOptions &rdopt = {})
 {
     std::array<double, 3> v;
-    if (sim::getStackVector3(stackHandle, &v) == 1)
+    if (sim::getStackVector3Value(stackHandle, &v) == 1)
     {
         (*vec)[0] = v[0];
         (*vec)[1] = v[1];
@@ -455,7 +467,7 @@ static void readFromStack(TypeTag_vector3, sim::handle_t stackHandle, Eigen::Vec
 
 static void readFromStack(TypeTag_matrix, sim::handle_t stackHandle, std::pair<std::array<int, 2>, std::vector<double>> *mtx, const ReadOptions &rdopt = {})
 {
-    if(sim::getStackMatrix(stackHandle, &mtx->second, &mtx->first[0], &mtx->first[1]) == 1)
+    if(sim::getStackMatrixValue(stackHandle, &mtx->second, &mtx->first[0], &mtx->first[1]) == 1)
     {
         sim::popStackItem(stackHandle, 1);
     }
@@ -470,7 +482,7 @@ static void readFromStack(TypeTag_matrix, sim::handle_t stackHandle, std::pair<s
 static void readFromStack(TypeTag_matrix, sim::handle_t stackHandle, Eigen::MatrixXd *mtx, const ReadOptions &rdopt = {})
 {
     std::pair<std::array<int, 2>, std::vector<double>> m;
-    if (sim::getStackMatrix(stackHandle, &m.second, &m.first[0], &m.first[1]) == 1)
+    if (sim::getStackMatrixValue(stackHandle, &m.second, &m.first[0], &m.first[1]) == 1)
     {
         const int rows = m.first[0];
         const int cols = m.first[1];
@@ -498,7 +510,7 @@ static void readFromStack(TypeTag_matrix, sim::handle_t stackHandle, Eigen::Matr
 
 static void readFromStack(TypeTag_quaternion, sim::handle_t stackHandle, std::array<double, 4> *q, const ReadOptions &rdopt = {})
 {
-    if(sim::getStackQuaternion(stackHandle, q) == 1)
+    if(sim::getStackQuaternionValue(stackHandle, q) == 1)
     {
         sim::popStackItem(stackHandle, 1);
     }
@@ -513,7 +525,7 @@ static void readFromStack(TypeTag_quaternion, sim::handle_t stackHandle, std::ar
 static void readFromStack(TypeTag_quaternion, sim::handle_t stackHandle, Eigen::Quaterniond *q, const ReadOptions &rdopt = {})
 {
     std::array<double, 4> qxyzw;
-    if (sim::getStackQuaternion(stackHandle, &qxyzw) == 1)
+    if (sim::getStackQuaternionValue(stackHandle, &qxyzw) == 1)
     {
         // note about quaternion order: Eigen=WXYZ, CoppeliaSim=XYZW
         q->w() = qxyzw[3];
@@ -533,7 +545,7 @@ static void readFromStack(TypeTag_quaternion, sim::handle_t stackHandle, Eigen::
 static void readFromStack(TypeTag_pose, sim::handle_t stackHandle, std::pair<std::array<double, 3>, std::array<double, 4>> *p, const ReadOptions &rdopt = {})
 {
     std::array<double, 7> p7;
-    if(sim::getStackPose(stackHandle, &p7) == 1)
+    if(sim::getStackPoseValue(stackHandle, &p7) == 1)
     {
         p->first[0] = p7[0];
         p->first[1] = p7[1];
@@ -555,7 +567,7 @@ static void readFromStack(TypeTag_pose, sim::handle_t stackHandle, std::pair<std
 static void readFromStack(TypeTag_pose, sim::handle_t stackHandle, std::pair<Eigen::Vector3d, Eigen::Quaterniond> *p, const ReadOptions &rdopt = {})
 {
     std::array<double, 7> p7;
-    if (sim::getStackPose(stackHandle, &p7) == 1)
+    if (sim::getStackPoseValue(stackHandle, &p7) == 1)
     {
         p->first.x() = p7[0];
         p->first.y() = p7[1];
@@ -577,7 +589,7 @@ static void readFromStack(TypeTag_pose, sim::handle_t stackHandle, std::pair<Eig
 
 static void readFromStack(TypeTag_color, sim::handle_t stackHandle, std::array<float, 4> *c, const ReadOptions &rdopt = {})
 {
-    if(sim::getStackColor(stackHandle, c) == 1)
+    if(sim::getStackColorValue(stackHandle, c) == 1)
     {
         sim::popStackItem(stackHandle, 1);
     }
@@ -592,7 +604,7 @@ static void readFromStack(TypeTag_color, sim::handle_t stackHandle, std::array<f
 static void readFromStack(TypeTag_color, sim::handle_t stackHandle, Eigen::Vector4f *c, const ReadOptions &rdopt = {})
 {
     std::array<float, 4> color;
-    if (sim::getStackColor(stackHandle, &color) == 1)
+    if (sim::getStackColorValue(stackHandle, &color) == 1)
     {
         (*c)[0] = color[0];
         (*c)[1] = color[1];
@@ -733,7 +745,7 @@ static void writeToStack(TypeTag_long, const sim::long_t &value, sim::handle_t s
 
 static void writeToStack(TypeTag_handle, const sim::handleproperty_t &value, sim::handle_t stackHandle, const WriteOptions &wropt = {})
 {
-    sim::pushInt64OntoStack(stackHandle, value);
+    sim::pushHandleOntoStack(stackHandle, value);
 }
 
 static void writeToStack(TypeTag_float, const float &value, sim::handle_t stackHandle, const WriteOptions &wropt = {})
@@ -801,6 +813,18 @@ template<>
 void writeToStack(TypeTag_table<TypeTag_int>, const std::vector<int> &vec, sim::handle_t stackHandle, const WriteOptions &wropt)
 {
     sim::pushInt32TableOntoStack(stackHandle, vec);
+}
+
+template<>
+void writeToStack(TypeTag_table<TypeTag_long>, const std::vector<sim::long_t> &vec, sim::handle_t stackHandle, const WriteOptions &wropt)
+{
+    sim::pushInt64TableOntoStack(stackHandle, vec);
+}
+
+template<>
+void writeToStack(TypeTag_table<TypeTag_handle>, const std::vector<sim::handleproperty_t> &vec, sim::handle_t stackHandle, const WriteOptions &wropt)
+{
+    sim::pushHandleTableOntoStack(stackHandle, vec);
 }
 
 template<typename ItemTypeTag, typename T>
