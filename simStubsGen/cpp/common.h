@@ -362,7 +362,17 @@ void readFromStack(TypeTag_table<TypeTag_long> t, sim::handle_t stackHandle, std
 template<>
 void readFromStack(TypeTag_table<TypeTag_handle> t, sim::handle_t stackHandle, std::vector<sim::handleproperty_t> *vec, const ReadOptions &rdopt)
 {
+#if 0
+    // NO, this would call simGetStackTableInfo and fail!
     readFromStack(t, stackHandle, vec, sim::getStackHandleTable, rdopt);
+#else
+    int ret = sim::getStackHandleTable(stackHandle, vec);
+    if (ret != 1)
+        throw sim::exception("expected handle table (error %d)", ret);
+
+    rdopt.validateTableSize(vec->size());
+    sim::popStackItem(stackHandle, 1);
+#endif
 }
 
 template<typename ItemTypeTag, typename T>
