@@ -1,5 +1,6 @@
 import argparse
 import re
+import sys
 from parse import parse, render_xml_ref
 
 parser = argparse.ArgumentParser(description='Generate markdown API reference from XML.')
@@ -294,6 +295,17 @@ if script_functions:
         out += see_also_lines(f, commands)
 
 markdown = '\n'.join(out).rstrip() + '\n'
+
+# Warn about dimensions written with a Latin "x" instead of the times sign "×"
+# ("4x5" instead of "4×5"). The pattern is deliberately loose (a single
+# alphanumeric character on each side of the x, as a whole word): it also
+# matches words such as "txt", "exe" or "Vx0", so it only prints a warning.
+dimensionXRe = re.compile(r'\b[0-9a-zA-Z]x[0-9a-zA-Z]\b')
+label = args.md_output_file or 'output'
+for lineNo, line in enumerate(markdown.splitlines(), 1):
+    for match in dimensionXRe.finditer(line):
+        print(f'Warning: {label}:{lineNo}: "{match.group(0)}" '
+              f'maybe should be a "×"', file=sys.stderr)
 
 if args.md_output_file:
     with open(args.md_output_file, 'w', encoding='utf-8') as fp:
