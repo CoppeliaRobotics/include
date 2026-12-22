@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <cstddef>
+#include <array>
 #include <limits>
 #include <string>
 #include <vector>
@@ -373,6 +374,17 @@ void readFromStack(TypeTag_table<TypeTag_handle> t, sim::handle_t stackHandle, s
     rdopt.validateTableSize(vec->size());
     sim::popStackItem(stackHandle, 1);
 #endif
+}
+
+template<typename ItemTypeTag, typename T, size_t N>
+static void readFromStack(TypeTag_table<ItemTypeTag>, sim::handle_t stackHandle, std::array<T, N> *arr, const ReadOptions &rdopt = {})
+{
+    std::vector<T> vec;
+    readFromStack(TypeTag_table<ItemTypeTag>{}, stackHandle, &vec, rdopt);
+    if(vec.size() != N)
+        throw sim::exception("must have exactly %d elements", int(N));
+    for(size_t i = 0; i < N; i++)
+        (*arr)[i] = vec[i];
 }
 
 template<typename ItemTypeTag, typename T>
@@ -835,6 +847,13 @@ template<>
 void writeToStack(TypeTag_table<TypeTag_handle>, const std::vector<sim::handleproperty_t> &vec, sim::handle_t stackHandle, const WriteOptions &wropt)
 {
     sim::pushHandleTableOntoStack(stackHandle, vec);
+}
+
+template<typename ItemTypeTag, typename T, size_t N>
+static void writeToStack(TypeTag_table<ItemTypeTag>, const std::array<T, N> &arr, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    std::vector<T> vec(arr.begin(), arr.end());
+    writeToStack(TypeTag_table<ItemTypeTag>{}, vec, stackHandle, wropt);
 }
 
 template<typename ItemTypeTag, typename T>

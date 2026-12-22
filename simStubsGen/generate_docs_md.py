@@ -1,6 +1,7 @@
 import argparse
 import re
 import sys
+import model
 from parse import parse, render_xml_ref
 
 parser = argparse.ArgumentParser(description='Generate markdown API reference from XML.')
@@ -44,28 +45,34 @@ def doc_type_name(dtype):
     """Type name as displayed in the documentation.
 
     Single- and double-precision values are exposed in the same way in the
-    Lua/Python API (as numbers), so double is shown as float, and double[]
-    arrays (e.g. std::vector<double> or std::vector<float>) as float[].
+    Lua/Python API (as numbers), so double is shown as float.
     """
     if dtype == 'double':
         return 'float'
-    if dtype == 'double[]':
-        return 'float[]'
     return dtype
 
 
+def array_type_name(p):
+    """Display name of an array parameter (ParamArray, or a table with an
+    item-type): item type followed by the size constraint, e.g. 'float[]',
+    'float[12]' or 'float[1..*]'."""
+    return f'{doc_type_name(p.itype)}[{p.size}]'
+
+
 def lua_type(p):
-    # mirrors renderLuaParamType: a table with an item-type renders as
-    # 'item-type[size]' (even when the size is empty), otherwise as 'table'
-    if p.dtype == 'table' and getattr(p, 'itype', None):
-        it = doc_type_name(p.itype)
-        return f'{it}[{getattr(p, "size", "") or ""}]'
+    # mirrors renderLuaParamType: an array, or a table with an item-type,
+    # renders as 'item-type[size]' (even when the size is empty), otherwise
+    # as 'table'
+    if isinstance(p, model.ParamArray) or (isinstance(p, model.ParamTable) and p.itype):
+        return array_type_name(p)
     return doc_type_name(p.dtype)
 
 
 def py_type(p):
-    if p.dtype == 'table':
+    if isinstance(p, model.ParamTable):
         return 'list'
+    if isinstance(p, model.ParamArray):
+        return array_type_name(p)
     return doc_type_name(p.dtype)
 
 
@@ -108,15 +115,17 @@ def param_block(params, show_default, empty_msg='No params'):
         return empty_msg
     lines = []
     for p in params:
-        t = p.dtype
-        display = doc_type_name(t)
-        if t == 'table':
-            item = p.itype
-            if item:
-                display += f' of {doc_type_name(item)}'
+        if isinstance(p, model.ParamArray):
+            display = array_type_name(p)
+        elif isinstance(p, model.ParamTable):
+            display = 'table'
+            if p.itype:
+                display += f' of {doc_type_name(p.itype)}'
             size = p.size
             if size and size not in ('', '*'):
                 display += f', size {size}'
+        else:
+            display = doc_type_name(p.dtype)
         if show_default and p.default:
             display += f', default: {p.default}'
         line = f'- **{p.name}** ({display})'

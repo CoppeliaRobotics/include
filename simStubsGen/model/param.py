@@ -272,7 +272,6 @@ class ParamArray(Param):
     def __init__(self, plugin, node, item_type: str | None, size_min: int = 0, size_max: int = -1):
         super(ParamArray, self).__init__(plugin, node)
         self.itype = item_type
-        self.ctype_base = 'std::vector< %s >' % self.item_dummy().ctype()
 
         self.minsize = size_min
         self.maxsize = size_max
@@ -283,6 +282,13 @@ class ParamArray(Param):
         if self.itype is None:
             self.write_in = False
             self.write_out = False
+
+        # A fixed-size array, e.g. float[12], is stored as std::array<float, 12>;
+        # all other arrays (unbounded or variable-size) are stored as std::vector.
+        if self.itype is not None and self.minsize == self.maxsize:
+            self.ctype_base = 'std::array< %s, %d >' % (self.item_dummy().ctype(), self.minsize)
+        else:
+            self.ctype_base = 'std::vector< %s >' % self.item_dummy().ctype()
 
     @property
     def size(self):
