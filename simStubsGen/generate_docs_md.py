@@ -40,25 +40,33 @@ def _flag(obj, name):
 # Type names + synopsis rendering (mirrors renderLua*/renderPython*)
 # ---------------------------------------------------------------------------
 
+def doc_type_name(dtype):
+    """Type name as displayed in the documentation.
+
+    Single- and double-precision values are exposed in the same way in the
+    Lua/Python API (as numbers), so double is shown as float, and double[]
+    arrays (e.g. std::vector<double> or std::vector<float>) as float[].
+    """
+    if dtype == 'double':
+        return 'float'
+    if dtype == 'double[]':
+        return 'float[]'
+    return dtype
+
+
 def lua_type(p):
     # mirrors renderLuaParamType: a table with an item-type renders as
     # 'item-type[size]' (even when the size is empty), otherwise as 'table'
     if p.dtype == 'table' and getattr(p, 'itype', None):
-        it = p.itype
-        if it == 'double':
-            it = 'float'
+        it = doc_type_name(p.itype)
         return f'{it}[{getattr(p, "size", "") or ""}]'
-    if p.dtype == 'double':
-        return 'float'
-    return p.dtype
+    return doc_type_name(p.dtype)
 
 
 def py_type(p):
     if p.dtype == 'table':
         return 'list'
-    if p.dtype == 'double':
-        return 'float'
-    return p.dtype
+    return doc_type_name(p.dtype)
 
 
 def synopsis_lines(obj, name, include_python=True):
@@ -101,11 +109,11 @@ def param_block(params, show_default, empty_msg='No params'):
     lines = []
     for p in params:
         t = p.dtype
-        display = 'float' if t == 'double' else t
+        display = doc_type_name(t)
         if t == 'table':
             item = p.itype
             if item:
-                display += f' of {"float" if item == "double" else item}'
+                display += f' of {doc_type_name(item)}'
             size = p.size
             if size and size not in ('', '*'):
                 display += f', size {size}'
