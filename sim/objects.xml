@@ -3844,6 +3844,68 @@ note: the generated see-also section contains the <see-also> items, but also the
                 <function-ref name="object:getMethodProperty" />
             </see-also>
         </method>
+        <method name="getGroupProperty" lang="python,lua" var="METHOD_getGroupProperty">
+            <short-description>Fetches a group property</short-description>
+            <params>
+                <param name="propertyName" type="string">
+                    <description>
+                        Property name
+                    </description>
+                </param>
+                <param name="options" type="map" default="{}">
+                    <description>
+                        Optional map:
+                        <ul>
+                            <li>noError (bool, defaults to false): generates silent errors</li>
+                        </ul>
+                    </description>
+                </param>
+            </params>
+            <returns>
+                <param name="propertyState" type="map">
+                    <description>
+                        Property value
+                    </description>
+                </param>
+            </returns>
+            <support start="2" start-deprecated="0" end="0" />
+            <supersedes>
+            </supersedes>
+            <categories>
+                <category name="property" />
+            </categories>
+            <see-also>
+                <function-ref name="object:setGroupProperty" />
+            </see-also>
+        </method>
+        <method name="setGroupProperty" lang="python,lua" var="METHOD_setGroupProperty">
+            <short-description>Sets a group property</short-description>
+            <params>
+                <param name="propertyName" type="string">
+                    <description>Property name</description>
+                </param>
+                <param name="propertyState" type="map">
+                    <description>Property value</description>
+                </param>
+                <param name="options" type="map" default="{}">
+                    <description>
+                        Optional map:
+                        <ul>
+                            <li>noError (bool, defaults to false): generates silent errors</li>
+                        </ul>
+                    </description>
+                </param>
+            </params>
+            <support start="2" start-deprecated="0" end="0" />
+            <supersedes>
+            </supersedes>
+            <categories>
+                <category name="property" />
+            </categories>
+            <see-also>
+                <function-ref name="object:getGroupProperty" />
+            </see-also>
+        </method>
         <method name="getProperty" lang="python,lua" var="METHOD_getProperty">
             <short-description>Convenience function to fetch a property</short-description>
             <description>
