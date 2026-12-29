@@ -368,7 +368,7 @@ void readFromStack(TypeTag_table<TypeTag_handle> t, sim::handle_t stackHandle, s
     readFromStack(t, stackHandle, vec, sim::getStackHandleTable, rdopt);
 #else
     int ret = sim::getStackHandleTable(stackHandle, vec);
-    if (ret != 1)
+    if(ret != 1)
         throw sim::exception("expected handle table (error %d)", ret);
 
     rdopt.validateTableSize(vec->size());
@@ -472,7 +472,7 @@ static void readFromStack(TypeTag_vector3, sim::handle_t stackHandle, std::array
 static void readFromStack(TypeTag_vector3, sim::handle_t stackHandle, Eigen::Vector3d *vec, const ReadOptions &rdopt = {})
 {
     std::array<double, 3> v;
-    if (sim::getStackVector3Value(stackHandle, &v) == 1)
+    if(sim::getStackVector3Value(stackHandle, &v) == 1)
     {
         (*vec)[0] = v[0];
         (*vec)[1] = v[1];
@@ -504,7 +504,7 @@ static void readFromStack(TypeTag_matrix, sim::handle_t stackHandle, std::pair<s
 static void readFromStack(TypeTag_matrix, sim::handle_t stackHandle, Eigen::MatrixXd *mtx, const ReadOptions &rdopt = {})
 {
     std::pair<std::array<int, 2>, std::vector<double>> m;
-    if (sim::getStackMatrixValue(stackHandle, &m.second, &m.first[0], &m.first[1]) == 1)
+    if(sim::getStackMatrixValue(stackHandle, &m.second, &m.first[0], &m.first[1]) == 1)
     {
         const int rows = m.first[0];
         const int cols = m.first[1];
@@ -512,9 +512,9 @@ static void readFromStack(TypeTag_matrix, sim::handle_t stackHandle, Eigen::Matr
 
         // Inverse of the writeToStack flattening: row-major fill.
         std::size_t k = 0;
-        for (int i = 0; i < rows; ++i)
+        for(int i = 0; i < rows; ++i)
         {
-            for (int j = 0; j < cols; ++j)
+            for(int j = 0; j < cols; ++j)
             {
                 (*mtx)(i, j) = m.second[k++];
             }
@@ -547,7 +547,7 @@ static void readFromStack(TypeTag_quaternion, sim::handle_t stackHandle, std::ar
 static void readFromStack(TypeTag_quaternion, sim::handle_t stackHandle, Eigen::Quaterniond *q, const ReadOptions &rdopt = {})
 {
     std::array<double, 4> qxyzw;
-    if (sim::getStackQuaternionValue(stackHandle, &qxyzw) == 1)
+    if(sim::getStackQuaternionValue(stackHandle, &qxyzw) == 1)
     {
         // note about quaternion order: Eigen=WXYZ, CoppeliaSim=XYZW
         q->w() = qxyzw[3];
@@ -589,7 +589,7 @@ static void readFromStack(TypeTag_pose, sim::handle_t stackHandle, std::pair<std
 static void readFromStack(TypeTag_pose, sim::handle_t stackHandle, std::pair<Eigen::Vector3d, Eigen::Quaterniond> *p, const ReadOptions &rdopt = {})
 {
     std::array<double, 7> p7;
-    if (sim::getStackPoseValue(stackHandle, &p7) == 1)
+    if(sim::getStackPoseValue(stackHandle, &p7) == 1)
     {
         p->first.x() = p7[0];
         p->first.y() = p7[1];
@@ -626,7 +626,7 @@ static void readFromStack(TypeTag_color, sim::handle_t stackHandle, std::array<f
 static void readFromStack(TypeTag_color, sim::handle_t stackHandle, Eigen::Vector4f *c, const ReadOptions &rdopt = {})
 {
     std::array<float, 4> color;
-    if (sim::getStackColorValue(stackHandle, &color) == 1)
+    if(sim::getStackColorValue(stackHandle, &color) == 1)
     {
         (*c)[0] = color[0];
         (*c)[1] = color[1];
@@ -922,8 +922,10 @@ static void writeToStack(TypeTag_matrix, const Eigen::MatrixXd &q, sim::handle_t
     const int cols = static_cast<int>(q.cols());
     std::vector<double> data;
     data.reserve(static_cast<size_t>(rows) * static_cast<size_t>(cols));
-    for (int i = 0; i < rows; ++i) {
-        for (int j = 0; j < cols; ++j) {
+    for(int i = 0; i < rows; ++i)
+    {
+        for(int j = 0; j < cols; ++j)
+        {
             data.push_back(q(i, j));
         }
     }
