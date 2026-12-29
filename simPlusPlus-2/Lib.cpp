@@ -1002,6 +1002,21 @@ void pushVector3OntoStack(handle_t stackHandle, const std::array<double, 3> valu
     pushVector3OntoStack(stackHandle, values.data());
 }
 
+void pushVectorOntoStack(handle_t stackHandle, const double *values, int rows)
+{
+    addStackDebugLog("simPushVectorOntoStack");
+
+    if(simPushVectorOntoStack(stackHandle, values, rows) == -1)
+        throw api_error("simPushVectorOntoStack");
+
+    addStackDebugDump(stackHandle);
+}
+
+void pushVectorOntoStack(handle_t stackHandle, const std::vector<double> &values)
+{
+    pushVectorOntoStack(stackHandle, values.data(), values.size());
+}
+
 void pushMatrixOntoStack(handle_t stackHandle, const double *values, int rows, int cols)
 {
     addStackDebugLog("simPushMatrixOntoStack <%dx%d>", rows, cols);
@@ -1515,6 +1530,37 @@ int getStackVector3Value(handle_t stackHandle, std::array<double, 3> *v)
 #endif
 
     return ret;
+}
+
+int getStackVectorValue(handle_t stackHandle, std::vector<double> *v)
+{
+    double *vdata = nullptr;
+    int rows;
+
+    int ret = simGetStackVectorValue(stackHandle, &vdata, &rows);
+    if(ret == -1)
+        throw api_error("simGetStackVectorValue");
+
+#ifndef NDEBUG
+    if(debugStackEnabled)
+    {
+        if(ret)
+            addStackDebugLog("simGetStackVectorValue -> %d vector", rows);
+        else
+            addStackDebugLog("simGetStackVectorValue -> not a vector");
+    }
+#endif
+
+    if(ret)
+    {
+        v->assign(vdata, vdata + rows);
+        releaseBuffer(vdata);
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 int getStackMatrixValue(handle_t stackHandle, std::vector<double> *v, int *rows, int *cols)

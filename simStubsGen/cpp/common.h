@@ -490,14 +490,9 @@ static void readFromStack(TypeTag_vector3, sim::handle_t stackHandle, Eigen::Vec
 
 static void readFromStack(TypeTag_vector, sim::handle_t stackHandle, std::vector<double> *vec, const ReadOptions &rdopt = {})
 {
-    int rows = -1, cols = -1;
-    if(sim::getStackMatrixValue(stackHandle, vec, &rows, &cols) == 1)
+    if(sim::getStackVectorValue(stackHandle, vec) == 1)
     {
-        if(cols == 1)
-        {
-            sim::popStackItem(stackHandle, 1);
-        }
-        else throw sim::exception("expected vector (got a matrix with more than one column)");
+        sim::popStackItem(stackHandle, 1);
     }
     else
     {
@@ -510,17 +505,12 @@ static void readFromStack(TypeTag_vector, sim::handle_t stackHandle, std::vector
 static void readFromStack(TypeTag_vector, sim::handle_t stackHandle, Eigen::VectorXd *vec, const ReadOptions &rdopt = {})
 {
     std::vector<double> v;
-    int rows = -1, cols = -1;
-    if(sim::getStackMatrixValue(stackHandle, &v, &rows, &cols) == 1)
+    if(sim::getStackVectorValue(stackHandle, &v) == 1)
     {
-        if(cols == 1)
-        {
-            vec->resize(rows);
-            for(int i = 0; i < rows; i++)
-                (*vec)[i] = v[i];
-            sim::popStackItem(stackHandle, 1);
-        }
-        else throw sim::exception("expected vector (got a matrix with more than one column)");
+        vec->resize(v.size());
+        for(int i = 0; i < v.size(); i++)
+            (*vec)[i] = v[i];
+        sim::popStackItem(stackHandle, 1);
     }
     else
     {
@@ -952,7 +942,7 @@ static void writeToStack(TypeTag_vector3, const Eigen::Vector3d &vec, sim::handl
 
 static void writeToStack(TypeTag_vector, const std::vector<double> &vec, sim::handle_t stackHandle, const WriteOptions &wropt = {})
 {
-    sim::pushMatrixOntoStack(stackHandle, vec, static_cast<int>(vec.size()), 1);
+    sim::pushVectorOntoStack(stackHandle, vec);
 }
 
 #ifdef SIM_STUBS_GEN_EIGEN
@@ -962,7 +952,7 @@ static void writeToStack(TypeTag_vector, const Eigen::VectorXd &vec, sim::handle
     std::vector<double> v(static_cast<size_t>(vec.size()));
     for(Eigen::Index i = 0; i < vec.size(); i++)
         v[static_cast<size_t>(i)] = vec[i];
-    sim::pushMatrixOntoStack(stackHandle, v, static_cast<int>(v.size()), 1);
+    sim::pushVectorOntoStack(stackHandle, v);
 }
 
 static void writeToStack(const Eigen::VectorXd &vec, sim::handle_t stackHandle, const WriteOptions &wropt = {})

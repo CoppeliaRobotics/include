@@ -383,6 +383,9 @@ namespace sim
     void pushVector3OntoStack(handle_t stackHandle, const std::vector<double> &values);
     void pushVector3OntoStack(handle_t stackHandle, const std::array<double, 3> values);
 
+    void pushVectorOntoStack(handle_t stackHandle, const double *values, int rows);
+    void pushVectorOntoStack(handle_t stackHandle, const std::vector<double> &values);
+
     void pushMatrixOntoStack(handle_t stackHandle, const double *values, int rows, int cols);
     void pushMatrixOntoStack(handle_t stackHandle, const std::vector<double> &values, int rows, int cols);
 
@@ -453,6 +456,8 @@ namespace sim
     int getStackDoubleTable(handle_t stackHandle, std::vector<double> *v);
 
     int getStackVector3Value(handle_t stackHandle, std::array<double, 3> *v);
+
+    int getStackVectorValue(handle_t stackHandle, std::vector<double> *v);
 
     int getStackMatrixValue(handle_t stackHandle, std::vector<double> *v, int *rows, int *cols);
 
