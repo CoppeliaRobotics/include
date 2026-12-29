@@ -27,6 +27,7 @@ template<typename T> struct TypeTag_grid {};
 struct TypeTag_string {};
 struct TypeTag_buffer {};
 struct TypeTag_vector3 {};
+struct TypeTag_vector {};
 struct TypeTag_matrix {};
 struct TypeTag_quaternion {};
 struct TypeTag_pose {};
@@ -487,6 +488,48 @@ static void readFromStack(TypeTag_vector3, sim::handle_t stackHandle, Eigen::Vec
 
 #endif // SIM_STUBS_GEN_EIGEN
 
+static void readFromStack(TypeTag_vector, sim::handle_t stackHandle, std::vector<double> *vec, const ReadOptions &rdopt = {})
+{
+    int rows = -1, cols = -1;
+    if(sim::getStackMatrixValue(stackHandle, vec, &rows, &cols) == 1)
+    {
+        if(cols == 1)
+        {
+            sim::popStackItem(stackHandle, 1);
+        }
+        else throw sim::exception("expected vector (got a matrix with more than one column)");
+    }
+    else
+    {
+        throw sim::exception("expected vector");
+    }
+}
+
+#ifdef SIM_STUBS_GEN_EIGEN
+
+static void readFromStack(TypeTag_vector, sim::handle_t stackHandle, Eigen::VectorXd *vec, const ReadOptions &rdopt = {})
+{
+    std::vector<double> v;
+    int rows = -1, cols = -1;
+    if(sim::getStackMatrixValue(stackHandle, &v, &rows, &cols) == 1)
+    {
+        if(cols == 1)
+        {
+            vec->resize(rows);
+            for(int i = 0; i < rows; i++)
+                (*vec)[i] = v[i];
+            sim::popStackItem(stackHandle, 1);
+        }
+        else throw sim::exception("expected vector (got a matrix with more than one column)");
+    }
+    else
+    {
+        throw sim::exception("expected vector");
+    }
+}
+
+#endif // SIM_STUBS_GEN_EIGEN
+
 static void readFromStack(TypeTag_matrix, sim::handle_t stackHandle, std::pair<std::array<int, 2>, std::vector<double>> *mtx, const ReadOptions &rdopt = {})
 {
     if(sim::getStackMatrixValue(stackHandle, &mtx->second, &mtx->first[0], &mtx->first[1]) == 1)
@@ -903,6 +946,28 @@ static void writeToStack(TypeTag_vector3, const Eigen::Vector3d &vec, sim::handl
     v[1] = vec.y();
     v[2] = vec.z();
     sim::pushVector3OntoStack(stackHandle, v);
+}
+
+#endif // SIM_STUBS_GEN_EIGEN
+
+static void writeToStack(TypeTag_vector, const std::vector<double> &vec, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    sim::pushMatrixOntoStack(stackHandle, vec, static_cast<int>(vec.size()), 1);
+}
+
+#ifdef SIM_STUBS_GEN_EIGEN
+
+static void writeToStack(TypeTag_vector, const Eigen::VectorXd &vec, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    std::vector<double> v(static_cast<size_t>(vec.size()));
+    for(Eigen::Index i = 0; i < vec.size(); i++)
+        v[static_cast<size_t>(i)] = vec[i];
+    sim::pushMatrixOntoStack(stackHandle, v, static_cast<int>(v.size()), 1);
+}
+
+static void writeToStack(const Eigen::VectorXd &vec, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    writeToStack(TypeTag_vector{}, vec, stackHandle, wropt);
 }
 
 #endif // SIM_STUBS_GEN_EIGEN
