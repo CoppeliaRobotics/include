@@ -305,6 +305,7 @@ SIM_API_SYMBOL(ptrSimPushTextOntoStack) SIM_API_SYMBOL(simPushTextOntoStack) = n
 SIM_API_SYMBOL(ptrSimPushStringOntoStack) SIM_API_SYMBOL(simPushStringOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushBufferOntoStack) SIM_API_SYMBOL(simPushBufferOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushVector3OntoStack) SIM_API_SYMBOL(simPushVector3OntoStack) = nullptr;
+SIM_API_SYMBOL(ptrSimPushVectorOntoStack) SIM_API_SYMBOL(simPushVectorOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushMatrixOntoStack) SIM_API_SYMBOL(simPushMatrixOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushQuaternionOntoStack) SIM_API_SYMBOL(simPushQuaternionOntoStack) = nullptr;
 SIM_API_SYMBOL(ptrSimPushPoseOntoStack) SIM_API_SYMBOL(simPushPoseOntoStack) = nullptr;
@@ -330,6 +331,7 @@ SIM_API_SYMBOL(ptrSimGetStackFloatValue) SIM_API_SYMBOL(simGetStackFloatValue) =
 SIM_API_SYMBOL(ptrSimGetStackDoubleValue) SIM_API_SYMBOL(simGetStackDoubleValue) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackStringValue) SIM_API_SYMBOL(simGetStackStringValue) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackVector3Value) SIM_API_SYMBOL(simGetStackVector3Value) = nullptr;
+SIM_API_SYMBOL(ptrSimGetStackVectorValue) SIM_API_SYMBOL(simGetStackVectorValue) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackMatrixValue) SIM_API_SYMBOL(simGetStackMatrixValue) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackQuaternionValue) SIM_API_SYMBOL(simGetStackQuaternionValue) = nullptr;
 SIM_API_SYMBOL(ptrSimGetStackPoseValue) SIM_API_SYMBOL(simGetStackPoseValue) = nullptr;
@@ -697,6 +699,7 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     SIM_API_SYMBOL(simPushStringOntoStack) = (SIM_API_SYMBOL(ptrSimPushStringOntoStack))(_getProcAddress(lib,"simPushStringOntoStack",false, LH));
     SIM_API_SYMBOL(simPushBufferOntoStack) = (SIM_API_SYMBOL(ptrSimPushBufferOntoStack))(_getProcAddress(lib,"simPushBufferOntoStack",false, LH));
     SIM_API_SYMBOL(simPushVector3OntoStack) = (SIM_API_SYMBOL(ptrSimPushVector3OntoStack))(_getProcAddress(lib,"simPushVector3OntoStack",false, LH));
+    SIM_API_SYMBOL(simPushVectorOntoStack) = (SIM_API_SYMBOL(ptrSimPushVectorOntoStack))(_getProcAddress(lib,"simPushVectorOntoStack",false, LH));
     SIM_API_SYMBOL(simPushMatrixOntoStack) = (SIM_API_SYMBOL(ptrSimPushMatrixOntoStack))(_getProcAddress(lib,"simPushMatrixOntoStack",false, LH));
     SIM_API_SYMBOL(simPushQuaternionOntoStack) = (SIM_API_SYMBOL(ptrSimPushQuaternionOntoStack))(_getProcAddress(lib,"simPushQuaternionOntoStack",false, LH));
     SIM_API_SYMBOL(simPushPoseOntoStack) = (SIM_API_SYMBOL(ptrSimPushPoseOntoStack))(_getProcAddress(lib,"simPushPoseOntoStack",false, LH));
@@ -722,6 +725,7 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     SIM_API_SYMBOL(simGetStackDoubleValue) = (SIM_API_SYMBOL(ptrSimGetStackDoubleValue))(_getProcAddress(lib,"simGetStackDoubleValue",false, LH));
     SIM_API_SYMBOL(simGetStackStringValue) = (SIM_API_SYMBOL(ptrSimGetStackStringValue))(_getProcAddress(lib,"simGetStackStringValue",false, LH));
     SIM_API_SYMBOL(simGetStackVector3Value) = (SIM_API_SYMBOL(ptrSimGetStackVector3Value))(_getProcAddress(lib,"simGetStackVector3Value",false, LH));
+    SIM_API_SYMBOL(simGetStackVectorValue) = (SIM_API_SYMBOL(ptrSimGetStackVectorValue))(_getProcAddress(lib,"simGetStackVectorValue",false, LH));
     SIM_API_SYMBOL(simGetStackMatrixValue) = (SIM_API_SYMBOL(ptrSimGetStackMatrixValue))(_getProcAddress(lib,"simGetStackMatrixValue",false, LH));
     SIM_API_SYMBOL(simGetStackQuaternionValue) = (SIM_API_SYMBOL(ptrSimGetStackQuaternionValue))(_getProcAddress(lib,"simGetStackQuaternionValue",false, LH));
     SIM_API_SYMBOL(simGetStackPoseValue) = (SIM_API_SYMBOL(ptrSimGetStackPoseValue))(_getProcAddress(lib,"simGetStackPoseValue",false, LH));
@@ -2320,6 +2324,11 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
         printf("%s simPushVector3OntoStack\n",couldNotFind);
         return 0;
     }
+    if (SIM_API_SYMBOL(simPushVectorOntoStack) == nullptr)
+    {
+        printf("%s simPushVectorOntoStack\n",couldNotFind);
+        return 0;
+    }
     if (SIM_API_SYMBOL(simPushMatrixOntoStack) == nullptr)
     {
         printf("%s simPushMatrixOntoStack\n",couldNotFind);
@@ -2443,6 +2452,11 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     if (SIM_API_SYMBOL(simGetStackVector3Value) == nullptr)
     {
         printf("%s simGetStackVector3Value\n",couldNotFind);
+        return 0;
+    }
+    if (SIM_API_SYMBOL(simGetStackVectorValue) == nullptr)
+    {
+        printf("%s simGetStackVectorValue\n",couldNotFind);
         return 0;
     }
     if (SIM_API_SYMBOL(simGetStackMatrixValue) == nullptr)

@@ -2400,6 +2400,41 @@ note: the generated see-also section contains the <see-also> items, but also the
 
 
 
+    <function name="simGetStackVectorValue" lang="c">
+        <description>
+            Tries to retrieve the value at the top of the stack, if that value is a matrix with dimensions nx1
+        </description>
+        <params>
+            <param name="stackHandle" type="int">
+                <description>
+                    a stack handle obtained with simCreateStack
+                </description>
+            </param>
+            <param name="value" type="double**">
+                <description>
+                    a pointer to a location receiving the data. The user is in charge of releasing the returned buffer with simReleaseBuffer
+                </description>
+            </param>
+            <param name="rows" type="int*">
+                <description>
+                    a pointer to a location receiving the number of rows. Can be null
+                </description>
+            </param>
+        </params>
+        <returns>
+            <param name="return" type="int">
+                <description>
+                    -1 in case of an error, 0 if the value is not a vector3, 1 otherwise.
+                </description>
+            </param>
+        </returns>
+        <categories>
+            <category name="c_stack" />
+        </categories>
+    </function>
+
+
+
     <function name="simGetStackMatrixValue" lang="c">
         <description>
             Tries to retrieve the value at the top of the stack, if that value is a matrix
@@ -3230,7 +3265,7 @@ note: the generated see-also section contains the <see-also> items, but also the
 
     <function name="simPushVector3OntoStack" lang="c">
         <description>
-            Pushes a vector3 onto the stack  (as a matrix). The matrix will then be located at the top of the stack
+            Pushes a vector3 onto the stack (as a matrix 3x1). The matrix will then be located at the top of the stack
         </description>
         <params>
             <param name="stackHandle" type="int">
@@ -3240,7 +3275,44 @@ note: the generated see-also section contains the <see-also> items, but also the
             </param>
             <param name="vector" type="double[3]">
                 <description>
-                    the matrix in row-major order
+                    the vector
+                </description>
+            </param>
+        </params>
+        <returns>
+            <param name="return" type="int">
+                <description>
+                    -1 in case of an error.
+                </description>
+            </param>
+        </returns>
+        <categories>
+            <category name="c_stack" />
+        </categories>
+        <see-also>
+        </see-also>
+    </function>
+
+
+
+    <function name="simPushVectorOntoStack" lang="c">
+        <description>
+            Pushes a vector onto the stack (as a matrix nx1). The matrix will then be located at the top of the stack
+        </description>
+        <params>
+            <param name="stackHandle" type="int">
+                <description>
+                    stack handle obtained with simCreateStack
+                </description>
+            </param>
+            <param name="vector" type="double[]">
+                <description>
+                    the vector
+                </description>
+            </param>
+            <param name="rows" type="int">
+                <description>
+                    the number of rows
                 </description>
             </param>
         </params>

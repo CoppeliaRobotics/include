@@ -216,6 +216,7 @@ typedef int (__cdecl *SIM_API_SYMBOL(ptrSimPushTextOntoStack))(SIMHANDLE stackHa
 typedef int (__cdecl *SIM_API_SYMBOL(ptrSimPushStringOntoStack))(SIMHANDLE stackHandle,const char* value,int stringSize);
 typedef int (__cdecl *SIM_API_SYMBOL(ptrSimPushBufferOntoStack))(SIMHANDLE stackHandle,const char* value,int stringSize);
 typedef int (__cdecl *SIM_API_SYMBOL(ptrSimPushVector3OntoStack))(SIMHANDLE stackHandle,const double value[3]);
+typedef int (__cdecl *SIM_API_SYMBOL(ptrSimPushVectorOntoStack))(SIMHANDLE stackHandle,const double* value,int rows);
 typedef int (__cdecl *SIM_API_SYMBOL(ptrSimPushMatrixOntoStack))(SIMHANDLE stackHandle,const double* value,int rows,int cols);
 typedef int (__cdecl *SIM_API_SYMBOL(ptrSimPushQuaternionOntoStack))(SIMHANDLE stackHandle,const double* value);
 typedef int (__cdecl *SIM_API_SYMBOL(ptrSimPushPoseOntoStack))(SIMHANDLE stackHandle,const double* value);
@@ -237,6 +238,7 @@ typedef int (__cdecl *SIM_API_SYMBOL(ptrSimGetStackInt64Value))(SIMHANDLE stackH
 typedef int (__cdecl *SIM_API_SYMBOL(ptrSimGetStackHandleValue))(SIMHANDLE stackHandle,long long int* numberValue);
 typedef char* (__cdecl *SIM_API_SYMBOL(ptrSimGetStackStringValue))(SIMHANDLE stackHandle,int* stringSize);
 typedef int (__cdecl *SIM_API_SYMBOL(ptrSimGetStackVector3Value))(SIMHANDLE stackHandle, double value[3]);
+typedef int (__cdecl *SIM_API_SYMBOL(ptrSimGetStackVectorValue))(SIMHANDLE stackHandle, double** value,int* rows);
 typedef int (__cdecl *SIM_API_SYMBOL(ptrSimGetStackMatrixValue))(SIMHANDLE stackHandle,double** value,int* rows,int* cols);
 typedef int (__cdecl *SIM_API_SYMBOL(ptrSimGetStackQuaternionValue))(SIMHANDLE stackHandle,double value[4]);
 typedef int (__cdecl *SIM_API_SYMBOL(ptrSimGetStackPoseValue))(SIMHANDLE stackHandle,double value[7]);
@@ -765,6 +767,7 @@ extern SIM_API_SYMBOL(ptrSimPushTextOntoStack) SIM_API_SYMBOL(simPushTextOntoSta
 extern SIM_API_SYMBOL(ptrSimPushStringOntoStack) SIM_API_SYMBOL(simPushStringOntoStack);
 extern SIM_API_SYMBOL(ptrSimPushBufferOntoStack) SIM_API_SYMBOL(simPushBufferOntoStack);
 extern SIM_API_SYMBOL(ptrSimPushVector3OntoStack) SIM_API_SYMBOL(simPushVector3OntoStack);
+extern SIM_API_SYMBOL(ptrSimPushVectorOntoStack) SIM_API_SYMBOL(simPushVectorOntoStack);
 extern SIM_API_SYMBOL(ptrSimPushMatrixOntoStack) SIM_API_SYMBOL(simPushMatrixOntoStack);
 extern SIM_API_SYMBOL(ptrSimPushQuaternionOntoStack) SIM_API_SYMBOL(simPushQuaternionOntoStack);
 extern SIM_API_SYMBOL(ptrSimPushPoseOntoStack) SIM_API_SYMBOL(simPushPoseOntoStack);
@@ -790,6 +793,7 @@ extern SIM_API_SYMBOL(ptrSimGetStackFloatValue) SIM_API_SYMBOL(simGetStackFloatV
 extern SIM_API_SYMBOL(ptrSimGetStackDoubleValue) SIM_API_SYMBOL(simGetStackDoubleValue);
 extern SIM_API_SYMBOL(ptrSimGetStackStringValue) SIM_API_SYMBOL(simGetStackStringValue);
 extern SIM_API_SYMBOL(ptrSimGetStackVector3Value) SIM_API_SYMBOL(simGetStackVector3Value);
+extern SIM_API_SYMBOL(ptrSimGetStackVectorValue) SIM_API_SYMBOL(simGetStackVectorValue);
 extern SIM_API_SYMBOL(ptrSimGetStackMatrixValue) SIM_API_SYMBOL(simGetStackMatrixValue);
 extern SIM_API_SYMBOL(ptrSimGetStackQuaternionValue) SIM_API_SYMBOL(simGetStackQuaternionValue);
 extern SIM_API_SYMBOL(ptrSimGetStackPoseValue) SIM_API_SYMBOL(simGetStackPoseValue);
@@ -1082,6 +1086,7 @@ static inline int simPushTextOntoStack(SIMHANDLE stackHandle,const char* value) 
 static inline int simPushStringOntoStack(SIMHANDLE stackHandle,const char* value,int stringSize) { return SIM_API_SYMBOL(simPushStringOntoStack)(stackHandle,value,stringSize); }
 static inline int simPushBufferOntoStack(SIMHANDLE stackHandle,const char* value,int stringSize) { return SIM_API_SYMBOL(simPushBufferOntoStack)(stackHandle,value,stringSize); }
 static inline int simPushVector3OntoStack(SIMHANDLE stackHandle,const double value[3]) { return SIM_API_SYMBOL(simPushVector3OntoStack)(stackHandle,value); }
+static inline int simPushVectorOntoStack(SIMHANDLE stackHandle,const double* value,int rows) { return SIM_API_SYMBOL(simPushVectorOntoStack)(stackHandle,value,rows); }
 static inline int simPushMatrixOntoStack(SIMHANDLE stackHandle,const double* value,int rows,int cols) { return SIM_API_SYMBOL(simPushMatrixOntoStack)(stackHandle,value,rows,cols); }
 static inline int simPushQuaternionOntoStack(SIMHANDLE stackHandle,const double* value) { return SIM_API_SYMBOL(simPushQuaternionOntoStack)(stackHandle,value); }
 static inline int simPushPoseOntoStack(SIMHANDLE stackHandle,const double* value) { return SIM_API_SYMBOL(simPushPoseOntoStack)(stackHandle,value); }
@@ -1103,6 +1108,7 @@ static inline int simGetStackInt64Value(SIMHANDLE stackHandle,long long int* num
 static inline int simGetStackHandleValue(SIMHANDLE stackHandle,long long int* numberValue) { return SIM_API_SYMBOL(simGetStackHandleValue)(stackHandle,numberValue); }
 static inline char* simGetStackStringValue(SIMHANDLE stackHandle,int* stringSize) { return SIM_API_SYMBOL(simGetStackStringValue)(stackHandle,stringSize); }
 static inline int simGetStackVector3Value(SIMHANDLE stackHandle,double value[3]) { return SIM_API_SYMBOL(simGetStackVector3Value)(stackHandle,value); }
+static inline int simGetStackVectorValue(SIMHANDLE stackHandle,double** value,int* rows) { return SIM_API_SYMBOL(simGetStackVectorValue)(stackHandle,value,rows); }
 static inline int simGetStackMatrixValue(SIMHANDLE stackHandle,double** value,int* rows,int* cols) { return SIM_API_SYMBOL(simGetStackMatrixValue)(stackHandle,value,rows,cols); }
 static inline int simGetStackQuaternionValue(SIMHANDLE stackHandle,double value[4]) { return SIM_API_SYMBOL(simGetStackQuaternionValue)(stackHandle,value); }
 static inline int simGetStackPoseValue(SIMHANDLE stackHandle,double value[7]) { return SIM_API_SYMBOL(simGetStackPoseValue)(stackHandle,value); }
