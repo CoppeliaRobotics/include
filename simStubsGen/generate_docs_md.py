@@ -189,7 +189,8 @@ def anchor(aid):
     return f'<a name="{aid}" id="{aid}"></a>'
 
 
-out = [f'# {plugin.name} Plugin API reference', '']
+plugin_title = f'{plugin.name}-{plugin.version}' if plugin.version > 0 else plugin.name
+out = [f'# {plugin_title} Plugin API reference', '']
 
 description = plugin.description or plugin.info
 if description:
