@@ -69,7 +69,7 @@ Example:
             <description>An integer argument</description>
         </param>
         <param name="b" type="string">
-            <description>An string argument</description>
+            <description>A string argument</description>
         </param>
         <param name="c" type="table" item-type="float">
             <description>A vector of floats</description>

@@ -234,7 +234,7 @@ bool registerScriptStuff()
 
         try
         {
-            // register varables from enums:
+            // register variables from enums:
 #py for enum in plugin.enums:
 #if SIM_PROGRAM_FULL_VERSION_NB < 4060010
             sim::registerScriptVariableRaw("`enum.name`", "{}", 0);
