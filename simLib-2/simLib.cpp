@@ -52,6 +52,8 @@ SIM_API_SYMBOL(ptrSimSetIntArray2Property) SIM_API_SYMBOL(simSetIntArray2Propert
 SIM_API_SYMBOL(ptrSimGetIntArray2Property) SIM_API_SYMBOL(simGetIntArray2Property) = nullptr;
 SIM_API_SYMBOL(ptrSimSetVector3Property) SIM_API_SYMBOL(simSetVector3Property) = nullptr;
 SIM_API_SYMBOL(ptrSimGetVector3Property) SIM_API_SYMBOL(simGetVector3Property) = nullptr;
+SIM_API_SYMBOL(ptrSimSetVectorProperty) SIM_API_SYMBOL(simSetVectorProperty) = nullptr;
+SIM_API_SYMBOL(ptrSimGetVectorProperty) SIM_API_SYMBOL(simGetVectorProperty) = nullptr;
 SIM_API_SYMBOL(ptrSimSetMatrixProperty) SIM_API_SYMBOL(simSetMatrixProperty) = nullptr;
 SIM_API_SYMBOL(ptrSimGetMatrixProperty) SIM_API_SYMBOL(simGetMatrixProperty) = nullptr;
 SIM_API_SYMBOL(ptrSimSetQuaternionProperty) SIM_API_SYMBOL(simSetQuaternionProperty) = nullptr;
@@ -554,6 +556,8 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     SIM_API_SYMBOL(simGetIntArray2Property) = (SIM_API_SYMBOL(ptrSimGetIntArray2Property))(_getProcAddress(lib, "simGetIntArray2Property", false));
     SIM_API_SYMBOL(simSetVector3Property) = (SIM_API_SYMBOL(ptrSimSetVector3Property))(_getProcAddress(lib, "simSetVector3Property", false));
     SIM_API_SYMBOL(simGetVector3Property) = (SIM_API_SYMBOL(ptrSimGetVector3Property))(_getProcAddress(lib, "simGetVector3Property", false));
+    SIM_API_SYMBOL(simSetVectorProperty) = (SIM_API_SYMBOL(ptrSimSetVectorProperty))(_getProcAddress(lib, "simSetVectorProperty", false));
+    SIM_API_SYMBOL(simGetVectorProperty) = (SIM_API_SYMBOL(ptrSimGetVectorProperty))(_getProcAddress(lib, "simGetVectorProperty", false));
     SIM_API_SYMBOL(simSetMatrixProperty) = (SIM_API_SYMBOL(ptrSimSetMatrixProperty))(_getProcAddress(lib, "simSetMatrixProperty", false));
     SIM_API_SYMBOL(simGetMatrixProperty) = (SIM_API_SYMBOL(ptrSimGetMatrixProperty))(_getProcAddress(lib, "simGetMatrixProperty", false));
     SIM_API_SYMBOL(simSetQuaternionProperty) = (SIM_API_SYMBOL(ptrSimSetQuaternionProperty))(_getProcAddress(lib, "simSetQuaternionProperty", false));
@@ -1067,6 +1071,16 @@ int SIM_API_SYMBOL(getSimProcAddresses)(LIBRARY lib)
     if (SIM_API_SYMBOL(simGetVector3Property) == nullptr)
     {
         printf("%s simGetVector3Property\n", couldNotFind);
+        return 0;
+    }
+    if (SIM_API_SYMBOL(simSetVectorProperty) == nullptr)
+    {
+        printf("%s simSetVectorProperty\n", couldNotFind);
+        return 0;
+    }
+    if (SIM_API_SYMBOL(simGetVectorProperty) == nullptr)
+    {
+        printf("%s simGetVectorProperty\n", couldNotFind);
         return 0;
     }
     if (SIM_API_SYMBOL(simSetMatrixProperty) == nullptr)

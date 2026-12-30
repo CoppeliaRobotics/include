@@ -885,6 +885,7 @@ typedef enum {
     X(propertytype, enum, 25, enum_) \
     X(propertytype, color, 26, color) \
     X(propertytype, longarray, 27, longArray) \
+    X(propertytype, vector, 28, vector) \
     X(propertytype, method, 0xf0, method) \
 
         typedef enum {

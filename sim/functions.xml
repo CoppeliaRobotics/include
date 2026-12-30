@@ -780,6 +780,91 @@ note: the generated see-also section contains the <see-also> items, but also the
 
 
 
+    <function name="simSetVectorProperty" lang="c">
+        <description>
+            Sets a vector property
+        </description>
+        <params>
+            <param name="target" type="long long">
+                <description>
+                    target item
+                </description>
+            </param>
+            <param name="propertyName" type="const char*">
+                <description>
+                    property name
+                </description>
+            </param>
+            <param name="propertyState" type="const double*">
+                <description>
+                    pointer to property value
+                </description>
+            </param>
+            <param name="rows" type="int">
+                <description>
+                    number of rows
+                </description>
+            </param>
+        </params>
+        <returns>
+            <param name="return" type="int">
+                <description>
+                    1 in case of success
+                </description>
+            </param>
+        </returns>
+        <categories>
+            <category name="c_property" />
+        </categories>
+        <see-also>
+        </see-also>
+    </function>
+
+
+
+    <function name="simGetVectorProperty" lang="c">
+        <description>
+            Fetches a vector property
+        </description>
+        <params>
+            <param name="target" type="long long">
+                <description>
+                    target item
+                </description>
+            </param>
+            <param name="propertyName" type="const char*">
+                <description>
+                    property name
+                </description>
+            </param>
+            <param name="propertyState" type="double**">
+                <description>
+                    pointer to a pointer to the property value. If successful, the memory has to be released with simReleaseBuffer
+                </description>
+            </param>
+            <param name="rows" type="int*">
+                <description>
+                    pointer to number of rows
+                </description>
+            </param>
+        </params>
+        <returns>
+            <param name="return" type="int">
+                <description>
+                    1 in case of success
+                </description>
+            </param>
+        </returns>
+        <categories>
+            <category name="c_property" />
+        </categories>
+        <see-also>
+            <function-ref name="simReleaseBuffer" />
+        </see-also>
+    </function>
+
+
+
     <function name="simSetMatrixProperty" lang="c">
         <description>
             Sets a matrix property

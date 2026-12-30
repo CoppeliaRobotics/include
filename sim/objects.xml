@@ -3158,6 +3158,68 @@ note: the generated see-also section contains the <see-also> items, but also the
                 <function-ref name="object:getTableProperty" />
             </see-also>
         </method>
+        <method name="getVectorProperty" lang="python,lua" var="METHOD_getVectorProperty">
+            <short-description>Fetches a vector property</short-description>
+            <params>
+                <param name="propertyName" type="string">
+                    <description>
+                        Property name
+                    </description>
+                </param>
+                <param name="options" type="map" default="{}">
+                    <description>
+                        Optional map:
+                        <ul>
+                            <li>noError (bool, defaults to false): generates silent errors</li>
+                        </ul>
+                    </description>
+                </param>
+            </params>
+            <returns>
+                <param name="propertyState" type="vector">
+                    <description>
+                        Property value
+                    </description>
+                </param>
+            </returns>
+            <support start="2" start-deprecated="0" end="0" />
+            <supersedes>
+            </supersedes>
+            <categories>
+                <category name="property" />
+            </categories>
+            <see-also>
+                <function-ref name="object:setVectorProperty" />
+            </see-also>
+        </method>
+        <method name="setVectorProperty" lang="python,lua" var="METHOD_setVectorProperty">
+            <short-description>Sets a vector property</short-description>
+            <params>
+                <param name="propertyName" type="string">
+                    <description>Property name</description>
+                </param>
+                <param name="propertyState" type="vector">
+                    <description>Property value</description>
+                </param>
+                <param name="options" type="map" default="{}">
+                    <description>
+                        Optional map:
+                        <ul>
+                            <li>noError (bool, defaults to false): generates silent errors</li>
+                        </ul>
+                    </description>
+                </param>
+            </params>
+            <support start="2" start-deprecated="0" end="0" />
+            <supersedes>
+            </supersedes>
+            <categories>
+                <category name="property" />
+            </categories>
+            <see-also>
+                <function-ref name="object:getVectorProperty" />
+            </see-also>
+        </method>
         <method name="getMatrixProperty" lang="python,lua" var="METHOD_getMatrixProperty">
             <short-description>Fetches a matrix property</short-description>
             <description>
