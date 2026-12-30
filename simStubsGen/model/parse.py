@@ -2,6 +2,7 @@ import os
 import sys
 import xml.etree.ElementTree as ET
 import re
+import textwrap
 from pathlib import Path
 
 import model
@@ -57,6 +58,11 @@ def read_description(node, plugin_name=''):
     for child in desc_node:
         parts.append(ET.tostring(child, encoding='unicode'))
     description = ''.join(parts)
+    if not len(desc_node):
+        # plain-text descriptions can contain Markdown directly (including
+        # indentation, e.g. for nested lists): preserve its whitespace, only
+        # removing the common XML indentation margin
+        return textwrap.dedent(description).strip()
     #description = description.split('\n')[0]
     description = re.sub(' +', ' ', description)
     description = re.sub(
