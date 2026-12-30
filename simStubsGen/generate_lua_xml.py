@@ -22,6 +22,34 @@ fun = None
 ins, outs = [], []
 cats = []
 
+def lua_literal(value):
+    """Render a parsed value as a Lua literal for the XML default attribute."""
+    if isinstance(value, bool):
+        return 'true' if value else 'false'
+    if value is None:
+        return 'nil'
+    if isinstance(value, (int, float)):
+        return repr(value)
+    if isinstance(value, str):
+        escaped = (value.replace('\\', '\\\\')
+                        .replace('"', '\\"')
+                        .replace('\n', '\\n')
+                        .replace('\r', '\\r')
+                        .replace('\t', '\\t'))
+        return f'"{escaped}"'
+    if isinstance(value, list):
+        return '{' + ', '.join(lua_literal(v) for v in value) + '}'
+    if isinstance(value, dict):
+        items = []
+        for k, v in value.items():
+            if isinstance(k, str) and re.fullmatch(r'[a-zA-Z_]\w*', k):
+                key = k
+            else:
+                key = f'[{lua_literal(k)}]'
+            items.append(f'{key}={lua_literal(v)}')
+        return '{' + ', '.join(items) + '}'
+    raise ValueError(f"Cannot render Lua literal for value: {value!r}")
+
 def output():
     if fun:
         if args.verbose:
@@ -52,8 +80,7 @@ def output():
                 if 'nullable' in typeSpec:
                     p.attrib['nullable'] = str(typeSpec["nullable"]).lower()
                 if 'default' in typeSpec:
-                    v = typeSpec["default"]
-                    p.attrib['default'] = str(v).lower() if isinstance(v, bool) else str(v)
+                    p.attrib['default'] = lua_literal(typeSpec["default"])
                 if 'default_nil' in typeSpec:
                     p.attrib['default'] = 'nil'
                 if description:
@@ -71,9 +98,17 @@ def parse_lua_table(lua_str):
     def parse_table(s, index=0):
         """Recursive function to parse Lua tables."""
         result = {}
+        array = []
         key = None
-        value = None
         i = index + 1  # Skip the opening '{'
+
+        def add_value(v):
+            nonlocal key
+            if key is not None:
+                result[key] = v
+                key = None
+            else:
+                array.append(v)
 
         while i < len(s):
             char = s[i]
@@ -83,64 +118,67 @@ def parse_lua_table(lua_str):
                 continue
 
             if char == "}":
-                if key is not None and value is not None:
-                    result[key] = value  # Store last key-value pair
+                if key is not None:
+                    raise ValueError(f"Missing value for key: '{key}'")
+                if array and not result:
+                    return array, i + 1  # Skip closing '}'
+                for n, v in enumerate(array, 1):
+                    result[n] = v
                 return result, i + 1  # Skip closing '}'
 
             if char == "{":
                 value, i = parse_table(s, i)
-                if key is not None:
-                    result[key] = value
-                    key, value = None, None
+                add_value(value)
                 continue
 
             match = re.match(r"([a-zA-Z_]\w*)\s*=", s[i:])
-            if match:  # Found a key
+            if match and key is None:  # Found a key
                 key = match.group(1)
                 i += match.end()
                 continue
 
-            match = re.match(r"-?\d+(\.\d+)?", s[i:])
+            match = re.match(r"-?(?:(?:\d+(?:\.\d*)?)|(?:\.\d+))(?:[eE][+-]?\d+)?", s[i:])
             if match:  # Found a number
-                value = float(match.group()) if "." in match.group() else int(match.group())
+                token = match.group()
+                value = float(token) if any(c in token for c in ".eE") else int(token)
                 i += match.end()
-                if key is not None:
-                    result[key] = value
-                    key, value = None, None
+                add_value(value)
                 continue
 
             if s.startswith("true", i):
-                value = True
                 i += 4
-                if key is not None:
-                    result[key] = value
-                    key, value = None, None
+                add_value(True)
                 continue
 
             if s.startswith("false", i):
-                value = False
                 i += 5
-                if key is not None:
-                    result[key] = value
-                    key, value = None, None
+                add_value(False)
                 continue
 
-            if s.startswith('"', i):
-                i2 = s.index('"', i + 1)  # Fix index
-                value = s[i + 1:i2]
-                i = i2 + 1
-                if key is not None:
-                    result[key] = value
-                    key, value = None, None
+            if s.startswith("nil", i):
+                i += 3
+                add_value(None)
                 continue
 
-            if s.startswith("'", i):
-                i2 = s.index("'", i + 1)  # Fix index
-                value = s[i + 1:i2]
-                i = i2 + 1
-                if key is not None:
-                    result[key] = value
-                    key, value = None, None
+            if s.startswith(('"', "'"), i):
+                quote = s[i]
+                i += 1
+                chars = []
+                while i < len(s):
+                    if s[i] == '\\' and i + 1 < len(s):
+                        escapes = {'n': '\n', 'r': '\r', 't': '\t',
+                                   '\\': '\\', '"': '"', "'": "'"}
+                        chars.append(escapes.get(s[i + 1], s[i + 1]))
+                        i += 2
+                    elif s[i] == quote:
+                        i += 1
+                        break
+                    else:
+                        chars.append(s[i])
+                        i += 1
+                else:
+                    raise ValueError("Unterminated string literal")
+                add_value(''.join(chars))
                 continue
 
             if char == ",":
