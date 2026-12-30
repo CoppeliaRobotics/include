@@ -776,6 +776,11 @@ static void readFromStack(sim::handle_t stackHandle, Eigen::Vector3d *vec, const
     readFromStack(TypeTag_vector3{}, stackHandle, vec, rdopt);
 }
 
+static void readFromStack(sim::handle_t stackHandle, Eigen::VectorXd *vec, const ReadOptions &rdopt = {})
+{
+    readFromStack(TypeTag_vector{}, stackHandle, vec, rdopt);
+}
+
 static void readFromStack(sim::handle_t stackHandle, Eigen::Quaterniond *q, const ReadOptions &rdopt = {})
 {
     readFromStack(TypeTag_quaternion{}, stackHandle, q, rdopt);
@@ -953,11 +958,6 @@ static void writeToStack(TypeTag_vector, const Eigen::VectorXd &vec, sim::handle
     for(Eigen::Index i = 0; i < vec.size(); i++)
         v[static_cast<size_t>(i)] = vec[i];
     sim::pushVectorOntoStack(stackHandle, v);
-}
-
-static void writeToStack(const Eigen::VectorXd &vec, sim::handle_t stackHandle, const WriteOptions &wropt = {})
-{
-    writeToStack(TypeTag_vector{}, vec, stackHandle, wropt);
 }
 
 #endif // SIM_STUBS_GEN_EIGEN
@@ -1158,6 +1158,11 @@ static void writeToStack(const Grid<double> &grid, sim::handle_t stackHandle, co
 static void writeToStack(const Eigen::Vector3d &vec, sim::handle_t stackHandle, const WriteOptions &wropt = {})
 {
     writeToStack(TypeTag_vector3{}, vec, stackHandle, wropt);
+}
+
+static void writeToStack(const Eigen::VectorXd &vec, sim::handle_t stackHandle, const WriteOptions &wropt = {})
+{
+    writeToStack(TypeTag_vector{}, vec, stackHandle, wropt);
 }
 
 static void writeToStack(const Eigen::Quaterniond &q, sim::handle_t stackHandle, const WriteOptions &wropt = {})
