@@ -4141,6 +4141,38 @@ note: the generated see-also section contains the <see-also> items, but also the
             </categories>
             <see-also>
                 <function-ref name="object:getPropertyInfo" />
+                <function-ref name="object:getPropertyNames" />
+            </see-also>
+        </method>
+        <method name="getPropertyNames" lang="python,lua" var="METHOD_getPropertyNames">
+            <short-description>Fetches property names at the level of a prefix</short-description>
+            <description>
+                Fetches all property names matching a prefix, with the prefix and anything after the first dot stripped, without duplicates
+            </description>
+            <params>
+                <param name="options" type="map" default="{}">
+                    <description>
+                        Optional map:
+                        <ul>
+                            <li>prefix (string, defaults to ""): performs an initial filtering based on a prefix</li>
+                            <li>excludeFlags (int, defaults to 0): property exclude mask</li>
+                        </ul>
+                    </description>
+                </param>
+            </params>
+            <returns>
+                <param name="propertyNames" type="string[]">
+                    <description>
+                        Property names
+                    </description>
+                </param>
+            </returns>
+            <support start="2" start-deprecated="0" end="0" />
+            <categories>
+                <category name="property" />
+            </categories>
+            <see-also>
+                <function-ref name="object:getPropertyName" />
             </see-also>
         </method>
         <method name="getPropertyInfo" lang="python,lua" var="METHOD_getPropertyInfo">
