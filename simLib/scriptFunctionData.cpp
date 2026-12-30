@@ -74,7 +74,7 @@ bool CScriptFunctionData::_readData(int stack,const int* expectedArguments,int r
         simMoveStackItemToTop(stack,0);
         if (simGetStackItemType(stack, -1)==sim_stackitem_null)
         {
-            // is nil explicitely allowed?
+            // is nil explicitly allowed?
             if (expectedArguments[1+i*2+0]&SIM_SCRIPT_ARG_NULL_ALLOWED)
             { // yes. This is for an argument that can optionally also be nil.
                 CScriptFunctionDataItem dat;
@@ -90,7 +90,7 @@ bool CScriptFunctionData::_readData(int stack,const int* expectedArguments,int r
                     simSetLastError(functionName,str.str().c_str());
                     return(false);
                 }
-                break; // this argument is nil, so it is like inexistant. But we also won't explore any more arguments, we have enough.
+                break; // this argument is nil, so it is like inexistent. But we also won't explore any more arguments, we have enough.
             }
         }
         if (!done)

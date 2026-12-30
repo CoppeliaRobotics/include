@@ -45,7 +45,7 @@ C3Vector::~C3Vector()
 }
 
 simReal C3Vector::getAngle(const C3Vector& v) const
-{ // Return value is in radian!!
+{ // Return value is in radians!!
     C3Vector a(getNormalized());
     C3Vector b(v.getNormalized());
     return(robustAcos(a*b));

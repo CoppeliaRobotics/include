@@ -73,7 +73,7 @@ CQuaternion::CQuaternion(simReal a,simReal b,simReal g)
 }
 
 CQuaternion::CQuaternion(simReal angle,const C3Vector& axis)
-{ // Builds a rotation quaternion around axis (angle in radian!)
+{ // Builds a rotation quaternion around axis (angle in radians!)
     setAngleAndAxis(angle,axis);
 }
 
@@ -88,7 +88,7 @@ CQuaternion::~CQuaternion()
 }
 
 void CQuaternion::setEulerAngles(simReal a,simReal b,simReal g)
-{ // a,b anf g are in radian!
+{ // a,b and g are in radians!
     CQuaternion vx(a,C3Vector(1.0,0.0,0.0));
     CQuaternion vy(b,C3Vector(0.0,1.0,0.0));
     CQuaternion vz(g,C3Vector(0.0,0.0,1.0));
@@ -96,12 +96,12 @@ void CQuaternion::setEulerAngles(simReal a,simReal b,simReal g)
 }
 
 void CQuaternion::setEulerAngles(const C3Vector& v)
-{ // v(0), v(1) and v(2) are in radian!
+{ // v(0), v(1) and v(2) are in radians!
     setEulerAngles(v(0),v(1),v(2));
 }
 
 void CQuaternion::setAngleAndAxis(simReal angle,const C3Vector& axis)
-{ // angle in radian!
+{ // angle in radians!
     C3Vector axisTmp=axis;
     if (axisTmp.normalize()==0.0)
     { // Invalid axis: build an identity rotation rather than an invalid quaternion

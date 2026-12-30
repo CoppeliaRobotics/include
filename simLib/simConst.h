@@ -1127,7 +1127,7 @@ enum {
 };
 
 enum { // following can be or-combined with above drawing items:
-    sim_drawing_painttag                =0x000400, // all items are tagged as paint (for additinal processing at a later stage)
+    sim_drawing_painttag                =0x000400, // all items are tagged as paint (for additional processing at a later stage)
     sim_drawing_cyclic                  =0x001000, // if the max item count was reached, then the first items are overwritten.
     sim_drawing_overlay                 =0x040000, // When specified, objects are always drawn on top of "regular objects"
     sim_drawing_local                   =0x800000,  // coordinates are specified locally to the attached object

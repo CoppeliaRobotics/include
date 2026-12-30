@@ -53,7 +53,7 @@ bool CLuaFunctionData::readDataFromLua(const SLuaCallBack* p,const int* expected
         bool done=false;
         if (p->inputArgTypeAndSize[i*2+0]==sim_lua_arg_nil)
         {
-            // is nil explicitely allowed?
+            // is nil explicitly allowed?
             if (expectedArguments[1+i*2+0]&SIM_LUA_ARG_NIL_ALLOWED)
             { // yes. This is for an argument that can optionally also be nil.
                 CLuaFunctionDataItem dat;
@@ -69,7 +69,7 @@ bool CLuaFunctionData::readDataFromLua(const SLuaCallBack* p,const int* expected
                     simSetLastError(functionName,str.str().c_str());
                     return(false);
                 }
-                break; // this argument is nil, so it is like inexistant. But we also won't explore any more arguments, we have enough.
+                break; // this argument is nil, so it is like inexistent. But we also won't explore any more arguments, we have enough.
             }
         }
         if (!done)
@@ -237,7 +237,7 @@ bool CLuaFunctionData::readDataFromLua_luaFunctionCall(const SLuaCallBack* p,con
         bool done=false;
         if (p->outputArgTypeAndSize[i*2+0]==sim_lua_arg_nil)
         {
-            // is nil explicitely allowed?
+            // is nil explicitly allowed?
             if (expectedArguments[1+i*2+0]&SIM_LUA_ARG_NIL_ALLOWED)
             { // yes. This is for an argument that can optionally also be nil.
                 CLuaFunctionDataItem dat;
@@ -253,7 +253,7 @@ bool CLuaFunctionData::readDataFromLua_luaFunctionCall(const SLuaCallBack* p,con
                     simSetLastError(functionName,str.str().c_str());
                     return(false);
                 }
-                break; // this argument is nil, so it is like inexistant. But we also won't explore any more arguments, we have enough.
+                break; // this argument is nil, so it is like inexistent. But we also won't explore any more arguments, we have enough.
             }
         }
         if (!done)

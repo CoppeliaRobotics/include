@@ -32,7 +32,7 @@ C3X3Matrix::~C3X3Matrix()
 }
 
 void C3X3Matrix::setEulerAngles(simReal a,simReal b,simReal g)
-{ // a,b anf g are in radian!
+{ // a,b and g are in radians!
     simReal A=cos(a);
     simReal B=sin(a);
     simReal C=cos(b);
@@ -53,7 +53,7 @@ void C3X3Matrix::setEulerAngles(simReal a,simReal b,simReal g)
 }
 
 void C3X3Matrix::setEulerAngles(const C3Vector& v)
-{ // v(0), v(1) and v(2) are in radian!
+{ // v(0), v(1) and v(2) are in radians!
     setEulerAngles(v.data[0],v.data[1],v.data[2]);
 }
 
@@ -75,7 +75,7 @@ C3Vector C3X3Matrix::getEulerAngles() const
         retV.data[2]=atan2(-axis[1].data[0],axis[0].data[0]);
     }
     else
-    {   // Gimbal lock has occured
+    {   // Gimbal lock has occurred
         retV.data[0]=0.0;
         retV.data[2]=atan2(axis[0].data[1],axis[1].data[1]);
     }

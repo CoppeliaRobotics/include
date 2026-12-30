@@ -264,7 +264,7 @@ void CMatrix::transpose()
 
 bool CMatrix::inverse()
 {
-// Found the following routine on internet (numerical recipes) and modified it.
+// Found the following routine on the internet (numerical recipes) and modified it.
 // Linear equation solution by Gauss-Jordan elimination:
 // Only square matrices can be inverted. On failure, the matrix content is undefined.
     if (rows!=cols)
