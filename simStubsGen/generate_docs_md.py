@@ -191,8 +191,9 @@ def anchor(aid):
 
 out = [f'# {plugin.name} Plugin API reference', '']
 
-if plugin.info:
-    out += [plugin.info, '']
+description = plugin.description or plugin.info
+if description:
+    out += [description, '']
 
 # Alphabetical list
 if commands:
